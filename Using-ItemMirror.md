@@ -35,12 +35,10 @@ If you are indeed using dropbox, declare the following variables
 
 We'll be using the default Authentiction Driver: [Redirect](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverredirect).
 But others have been known to work, such as:
-- [Popup](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverpopup)
-- [Chrome Extension](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverchromeextension)
+* [Popup](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverpopup)
+* [Chrome Extension](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverchromeextension)
 
-    // Browser-side applications do not use the API secret.
-    
-    
+    //Browser-side applications do not use the API secret. 
     dropboxAuthDriver = new Dropbox.Drivers.Redirect({
       rememberUser: true
     });
