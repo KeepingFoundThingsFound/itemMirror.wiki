@@ -10,6 +10,7 @@ A couple popular solutions include:
 * [Python's http server](https://docs.python.org/3.3/library/http.server.html) which is built into python:
 * [Apache XAMPP](https://www.apachefriends.org/download.html) is an easy to set up variant that works on all platforms
 * [Lighttpd](http://www.lighttpd.net/), a very fast, and much lighter alternative to Apache
+* [Grunt-Connect](https://www.npmjs.org/package/grunt-connect) Often used in tandem with 'watch' and 'live-reload', it is a lightweight grunt plugin that is very similar in nature to Python's http server.
 
 Back at the dropbox App Console, allow multiple users and type in a redirect URI.
 As of OAuth 2, valid redirect URI can either be an https TLS secured web server, or "http://localhost:xxxx/yourfolder/yourapp.html" for your local development environment
