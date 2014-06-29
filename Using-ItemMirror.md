@@ -172,12 +172,58 @@ Delete association also deletes physical files pertaining to an association.
 Move, Copy, Cut, and Paste are now supported,
 
 Clipboard Style
-- cutAssociation
-- copyAssociation
-- pasteAssociation
+- [cutAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_cutAssociation)
+- [copyAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_copyAssociation)
+- [pasteAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_pasteAssociation)
 
 Direct Move and Copy Style
-- duplicateAssociation
-- moveAssociation
+- [duplicateAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_duplicateAssociation)
+- [moveAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_moveAssociation)
 
 see Documentation for further details
+
+### Using Namespace Elements (namespace URI, namespaceAttributes, and namespaceData)
+
+There are two different ways namespace data can exist, either as a FragmentNamespace Element or an AssociationNamespace Element. 
+
+The following is an example of an Association Namespace Element with no namespaceData set, only a namespace attribute set. 
+`
+<association associatedXooMLDriver="" associatedXooMLFragment="Itinerary/XooML2.xml" localItem="Itinerary" displayText="Itinerary" associatedItem="Itinerary" ID="dc0559e5-c797-4386-b803-5a505ecd68bc">
+
+       <associationNamespaceData priority="1"/>
+
+</association>
+`
+Notice how the tag/element is nested within the Association element. If it was a fragmentNamespace Element, it would be contained somewhere within the XooML fragment's <fragment></fragment>
+
+namespaceURI has yet to be implemented, once it is, you can see another attribute similar to 'namespaceURI="itemMirrorApplication.com"'
+
+Adding in adding in namespaceData would result in the creation of a non-self-closing tag. <associationNameSpacedata> [YOUR DATA HERE] </associationNamespaceData> where in you can nest your own XML tags or enter XML literals.
+
+**Set the namespaceURI**
+Everytime you wish to work with namespace attributes, you'll need to create a URI that's probably unique to your application. A good way of doing this is to use a URL address that is for that application. 
+
+**Check if exists**
+[hasAssociationNamespace](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_hasAssociationNamespace)
+[hasFragmentNamespace](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_hasFragmentNamespace)
+
+**List Attributes** 
+[listAssociationNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
+[listFragmentNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
+
+**Get value from Attribute**
+[getFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getFragmentNamespaceAttribute)
+[getAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getAssociationNamespaceAttribute)
+
+**Get Namespace Data (Nested Content)**
+[getAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getAssociationNamespaceData)
+[getFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getFragmentNamespaceData)
+
+**Set**
+[setAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setAssociationNamespaceAttribute)
+[setAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setAssociationNamespaceData)
+[setFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setFragmentNamespaceAttribute)
+[setFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setFragmentNamespaceData)
+
+**Delete**
+There's currently no way to remove namespace elements without removing the XooMLfragment or removing the file or folder it's associated with.
