@@ -6,7 +6,7 @@ This wiki will deal with important issues concerning  the interplay between the 
 
 From this wiki will come guidelines for use of itemMirror objects (and their methods) by the developers of itemMirror applications.  These guidelines will eventually find themselves into a wiki in the "itemMirrorShowcaseApps" repository  (possibly to be renamed "itemMirrorApplications").
 
-For a more succinct listing of itemMirror methods, see also <yui documentation?>
+For a more succinct listing of itemMirror methods, see also [http://keepingfoundthingsfound.github.io/itemMirrorWebClient/]
 
 This is a test page for now, but will eventually be replaced with a more helpful and descriptive page.
 
