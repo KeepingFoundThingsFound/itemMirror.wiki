@@ -21,40 +21,48 @@ https://github.com/dropbox/dropbox-js
 
 To load it via CDN, include in your .html file
 
-    <script src="//cdnjs.cloudflare.com/ajax/libs/dropbox.js/0.10.2/dropbox.min.js"></script>
+```html
+<script src="//cdnjs.cloudflare.com/ajax/libs/dropbox.js/0.10.2/dropbox.min.js"></script>
+```
 
 If you are a core developer and want to reference documentation for this api, go to:
 http://coffeedoc.info/github/dropbox/dropbox-js/master/classes/Dropbox/Client.html
 
 If you are indeed using dropbox, declare the following variables
 
-    var   dropboxClient,
-          dropboxAuthDriver,
-          dropboxXooMLUtility,
-          dropboxItemUtility,
+```javascript
+var   dropboxClient,
+      dropboxAuthDriver,
+      dropboxXooMLUtility,
+      dropboxItemUtility,
+```
 
-We'll be using the default Authentiction Driver: [Redirect](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverredirect).
+We'll be using the default Authentication Driver: [Redirect](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverredirect).
 But others have been known to work, such as:
 * [Popup](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverpopup)
 * [Chrome Extension](https://github.com/dropbox/dropbox-js/blob/stable/guides/builtin_drivers.md#dropboxauthdriverchromeextension)
 
-    //Browser-side applications do not use the API secret. 
-    dropboxAuthDriver = new Dropbox.Drivers.Redirect({
-      rememberUser: true
-    });
-    dropboxClient = new Dropbox.Client({ key: "your-key-here" });
-    dropboxClient.authDriver(dropboxAuthDriver);
+```javascript
+//Browser-side applications do not use the API secret. 
+dropboxAuthDriver = new Dropbox.Drivers.Redirect({
+  rememberUser: true
+});
+dropboxClient = new Dropbox.Client({ key: "your-key-here" });
+dropboxClient.authDriver(dropboxAuthDriver);
+```
 
 You will then prime the Objects to initiate an ItemMirror that will work with dropbox
 
-    dropboxXooMLUtility = {
-      driverURI: "DropboxXooMLUtility",
-      dropboxClient: dropboxClient
-    };
-    dropboxItemUtility = {
-      driverURI: "DropboxItemUtility",
-      dropboxClient: dropboxClient
-    };
+```javascript
+dropboxXooMLUtility = {
+  driverURI: "DropboxXooMLUtility",
+  dropboxClient: dropboxClient
+};
+dropboxItemUtility = {
+  driverURI: "DropboxItemUtility",
+  dropboxClient: dropboxClient
+};
+```
 
 ##ItemMirror
 
@@ -66,48 +74,51 @@ There are 3 branches. Master (Simple), Beta (Supports Files with public links), 
 We'll be constructing our first ItemMirror using Case 3: Check if an ItemMirror object already exists, and if not, create a new one.
 The value "groupingItemURI" will be your starting point. "/" is the root of the User's Dropbox. If you wanted a ItemMirror confined to a Directory named FolderName, then use "FolderName" 
 
-    groupingItemURI = "/"
-    itemMirrorOptions = {
-      groupingItemURI: groupingItemURI,
-      xooMLDriver: dropboxXooMLUtility,
-      itemDriver: dropboxItemUtility,
-      readIfExists: true
-    };
+```javascript
+groupingItemURI = "/"
+itemMirrorOptions = {
+  groupingItemURI: groupingItemURI,
+  xooMLDriver: dropboxXooMLUtility,
+  itemDriver: dropboxItemUtility,
+  readIfExists: true
+};
+```
 
 ### Creating the "Root" ItemMirror Object (after Service-Client Authentication)
 
-    function run() {
-      dropboxClient.authenticate(function (error, client) {
+```javascript
+function run() {
+    dropboxClient.authenticate(function (error, client) {
         if (error) {
-          throw error;
+            throw error;
         }
         constructNewItemMirror();
-      });
-    }
-    
-    function constructNewItemMirror(){
-    new ItemMirror(itemMirrorOptions, function (error, itemMirror) {
-      if (error) { throw error; }
-      itemMirror.listAssociations(function (error, GUIDs){
-            
-        itemMirror.getAssociationDisplayText(GUIDs[i], function(error, text){
-          //Do Stuff with it
-        }
-        createItemMirrorFromGroupingItem(itemMirror);
-          //Create a new Item Mirror for each Associated Grouping Item
-          itemMirror.createItemMirrorForAssociatedGroupingItem(
-          GUID, function (error, newItemMirror) {
-          if (error) { throw error; 
-          //Do Stuff with your new ItemMirror
-          itemMirror.getItemDescribed(function (error, itemDescribed) {
-            if (error) { throw error; }
-            alert("newItemMirror from Association displayText" + itemDescribed);
-          });
-        });
-      }
     });
-    }
+}
 
+function constructNewItemMirror(){
+
+    new ItemMirror(itemMirrorOptions, function (error, itemMirror) {
+        if (error) { throw error; }
+        itemMirror.listAssociations(function (error, GUIDs){
+            
+            itemMirror.getAssociationDisplayText(GUIDs[i], function(error, text){
+                //Do Stuff with it
+            });
+            createItemMirrorFromGroupingItem(itemMirror);
+            //Create a new Item Mirror for each Associated Grouping Item
+            itemMirror.createItemMirrorForAssociatedGroupingItem(GUID, function (error, newItemMirror) {
+                if (error) { throw error; }
+                //Do Stuff with your new ItemMirror
+                itemMirror.getItemDescribed(function (error, itemDescribed) {
+                    if (error) { throw error; }
+                    alert("newItemMirror from Association displayText" + itemDescribed);
+                });
+            });
+        });
+    });
+}
+```
 
 ### Printing the Grouping and Non-Grouping Associations
 Use jQuery to read and print data using ItemMirror Prototype functions such as:
@@ -121,37 +132,40 @@ Use jQuery to read and print data using ItemMirror Prototype functions such as:
 Create an object for the association you wish to create.
 3 Cases are implemented, see documentation.
 
-
-    createAssociationOptions = {
-      1: {
-        displayText: "case1"
-      },
-      2: {
-        displayText: "case2",
-        itemURI: "http://case2"
-      },
-      7: {
-        displayText: "case7",
-        itemName: "case7",
-        isGroupingItem: true
-      }
-    };
+```javascript
+createAssociationOptions = {
+  1: {
+    displayText: "case1"
+  },
+  2: {
+    displayText: "case2",
+    itemURI: "http://case2"
+  },
+  7: {
+    displayText: "case7",
+    itemName: "case7",
+    isGroupingItem: true
+  }
+};
+```
 
 Then pass it into the createAssociation Method
 
-    function createAssociation(itemMirror, options) {
-      itemMirror.createAssociation(options, function (error, GUID) {
-        if (error) {
-          throw error;
-        }
-
-        //Do stuff with it
-        
-        getDisplayTextForAssociation(itemMirror, GUID);
-        upgradeAssociation(itemMirror, GUID);
-        deleteAssociation(itemMirror, GUID)
-      });
+```javascript
+function createAssociation(itemMirror, options) {
+  itemMirror.createAssociation(options, function (error, GUID) {
+    if (error) {
+      throw error;
     }
+
+    //Do stuff with it
+        
+    getDisplayTextForAssociation(itemMirror, GUID);
+    upgradeAssociation(itemMirror, GUID);
+    deleteAssociation(itemMirror, GUID)
+ });
+}
+```
 
 Delete association also deletes physical files pertaining to an association.
 
