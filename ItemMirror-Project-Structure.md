@@ -7,6 +7,7 @@ It relies mainly on prototypal methods that access its hidden classes (prepended
 
 ##[FragmentDriver.js](https://github.com/KeepingFoundThingsFound/itemMirrorWebClient/blob/master/scripts/FragmentDriver.js)
 Driver that handles writing to and reading from the XooML fragment. 
+This should probably be integrated into XooMLDriver.js
 
 ##[ItemDriver.js](https://github.com/KeepingFoundThingsFound/itemMirrorWebClient/blob/master/scripts/ItemDriver.js)
 Driver that handles writing to and reading from the Data Storage Space.
