@@ -227,4 +227,7 @@ Everytime you wish to work with namespace attributes, you'll need to create a UR
 [setFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setFragmentNamespaceData)
 
 **Delete**
-There's currently no way to remove namespace elements without removing the XooMLfragment or removing the file or folder it's associated with.
+[removeAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_removeAssociationNamespaceAttribute)
+[removeFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_removeFragmentNamespaceAttribute)
+Namespace data can be set to "" blank or its content can be read, selectively removed, and then set.
+Although attributes can be removed. There is currently no way to remove namespace elements without removing the XooMLfragment or removing the file or folder it's associated with.
