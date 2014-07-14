@@ -34,8 +34,10 @@ Uglify is a minification library for javascript. It's the final part of the buil
 # Running Grunt
 Actually running grunt is very easy, which is precisely why it's used.
 
-Running `grunt document` will perform linting with JSHint and then generate documents automatically with YUIDoc. All documentation can be found in the folder `./documentation`
+## Documentation
+Running `grunt document` will perform linting with JSHint and then generate documents automatically with YUIDoc. All documentation can be found in the folder `./documentation`. To view the documentation, open up the folder, and then open up the index.html file with your web browser of choice.
 
+## Building The Library
 Running `grunt` will perform the above, and additionally will use require.js to combine all of the modules together, and finally call uglify to produce a minified production libary. The files produced are:
 * `./build/ItemMirror.dev.js`
 * `./bulid/ItemMirror.min.js`
