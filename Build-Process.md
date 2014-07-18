@@ -1,4 +1,4 @@
-Setup
+[Setup](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Setup)
 =====
 
 In order to work on ItemMirror, you first need to install all of the necessary build tools. This process is (mostly) automated.
