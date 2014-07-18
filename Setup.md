@@ -36,3 +36,22 @@ npm install
 
 This causes npm to go and install everything that needed for the [build process](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Build-Process) in a new local directory called `node_modules`.
 
+Finally from that same directory, execute `grunt`. This should output something like the following
+
+```
+Running "jshint:files" (jshint) task
+>> 4 files lint free.
+
+Running "yuidoc:compile" (yuidoc) task
+Start YUIDoc compile...
+Scanning: ./scripts
+Output: ./documentation
+YUIDoc compile completed in 0.57 seconds
+
+Running "requirejs:compile" (requirejs) task
+
+Running "uglify:my_target" (uglify) task
+File ./build/ItemMirror.min.js created: 193.15 kB → 59.08 kB
+
+Done, without errors.
+```
