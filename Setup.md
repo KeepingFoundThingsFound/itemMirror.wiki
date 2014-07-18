@@ -24,7 +24,7 @@ npm install -g grunt-cli
 
 The `-g` flag installs grunt globally on your machine so that you can call it anywhere. It's not a part of node, but a completely independent program. Make sure that grunt installed correctly by executing `grunt -v` from the command line. It should output the version installed.
 
-## Install Local Utilities
+# Install Local Utilities
 From the command line, navigate to the git repository that you cloned earlier. On Windows, you can go to the directory in Windows Explorer, click on file, then open up a command prompt in that directory.
 
 For Mac or Linux machines, just navigate to the directory in the terminal.
