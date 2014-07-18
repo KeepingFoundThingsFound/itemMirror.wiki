@@ -17,7 +17,7 @@ The syncDriver works with the xoomlDriver & itemDriver to insure that the XooML 
 3. With success, generate new GUID for GUIDGeneratedOnLastWrite in both fragment  and object.
 
 
-![SyncDriver](https://www.dropbox.com/s/7ng8761iehwvmif/itemMirror.save.png?dl=1)
+![SyncDriver](https://www.dropbox.com/s/54fgpazv9udh0yh/itemMirror.save.png?dl=1)
 
 
 # ItemMirror.refresh / New itemMirror
@@ -28,7 +28,7 @@ The syncDriver works with the xoomlDriver & itemDriver to insure that the XooML 
 3. The itemMirror object is then created (or re-created) based upon the XooML fragment. Any changes in the (existing) itemMIrror object are lost.
 
 
-![SyncDriver](https://www.dropbox.com/s/7ng8761iehwvmif/itemMirror.refresh.png?dl=1)
+![SyncDriver](https://www.dropbox.com/s/6yihh8tg77pxw8h/itemMirror.refresh.png?dl=1)
 
 
 # Other Methods that Involve a Storage API
