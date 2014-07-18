@@ -7,3 +7,5 @@ The syncDriver works with the xoomlDriver & itemDriver to insure that the XooML 
 2. Via itemMirror driver, create internal object representing actual contents of grouping item (e.g. “Folder A”)
 3. If discrepancy  then correct the object for the XooML fragment & persist back  using xoomlDriver (e.g., to save file “xooml2.xml”). Also generate  a new value for GUIDGeneratedOnLastWrite in  this fragment. 
 4. Otherwise, do nothing  (XooML  fragment  is in sync already). 
+
+![SyncDriver](https://www.dropbox.com/s/7ng8761iehwvmif/syncDriver.png?dl=1)
