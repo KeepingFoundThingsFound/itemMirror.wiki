@@ -36,7 +36,9 @@ The syncDriver works with the xoomlDriver & itemDriver to insure that the XooML 
 - .createAssociation
 - .deleteAssociation
 - .moveAssociation
-- .rename
+- .renameAssociationOfLocalItem
+- .upgradeAssociation
+- .downgradeAssociation
 
 Each works with the appropriate drivers (item, xooml, sync). In the case of .createAssociation, drivers can be specified or can default to the drivers of the itemMirror object. 
 Drivers for .deleteAssoociation are specified by the association (to be deleted). 
@@ -56,7 +58,7 @@ Details for .moveAssociation still need to be worked in the case where an associ
    2 .refresh (including  private use of .sync) both to update XooML fragment and then to update itemMirror object.
 3. ?Return  GUID for deleted association? 
 
-## .renameLocalItemofAssociation
+## .renameAssociationOfLocalItem
 1. .save &mdash; to insure that any existing changes in the itemMirror object can be saved out to the XooML  fragment. Fail if .save fails. Note that .save  forces .sync to insure that XooML fragment is in sync  with  actual  contents of grouping item.
 2. Call itemDriver to actually rename local item (e.g. file or subfolder). 
 3. Make corresponding change in the .localItem value of association and then apply special private method, “nosyncWriteToXoomlFragment”. 
@@ -81,6 +83,7 @@ This is housekeeping to insure that item changes are fully reflected in the XooM
 
 ## .upgradeAssociation / downgradeAssociation
 1. Make sure that association type is appropriate (Phantom for upgrade, Non-Phantom for downgrade). Fail if mismatch
+    - Additionally, fail if the subfolder is non-empty and a downgrade is attempted (we should *never* delete a user's files).
 2. .save &mdash to insure that any existing changes in the itemMirror object can be saved out to the XooML fragment. Fail if .save fails.
 3. Create / destroy the item 
     - If upgrade: call the itemDriver to create a new subfolder
