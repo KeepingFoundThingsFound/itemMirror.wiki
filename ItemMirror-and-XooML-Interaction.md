@@ -78,3 +78,15 @@ This is housekeeping to insure that item changes are fully reflected in the XooM
 4. If non-phantom then .refresh (including  private use of .sync) on both source and destination objects.  
     1. This is to insure that changes made through itemDriver to item are fully reflected in the XooML fragment and the application’s itemMirror object.
 5.?Return GUID of association. (should be the same).
+
+## .upgradeAssociation / downgradeAssociation
+1. Make sure that association type is appropriate (Phantom for upgrade, Non-Phantom for downgrade). Fail if mismatch
+2. .save &mdash to insure that any existing changes in the itemMirror object can be saved out to the XooML fragment. Fail if .save fails.
+3. Create / destroy the item 
+    - If upgrade: call the itemDriver to create a new subfolder
+    - If downgrade: call the itemDriver to delete the subfolder
+4. .refresh &mdash updating the XooML fragment and itemMirror object
+5. Return the GUID?
+   - *Note*: not too sure about this, at this point in time.
+   - Should the GUID change if it's representing the same thing? I'm leaning towards yes
+   - If it does change, then I think it should be returned.
