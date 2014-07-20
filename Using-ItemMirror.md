@@ -187,17 +187,15 @@ see Documentation for further details
 
 There are two different ways namespace data can exist, either as a FragmentNamespace Element or an AssociationNamespace Element. 
 
-The following is an example of an Association Namespace Element with no namespaceData set, only a namespace attribute set. 
+The following is an example of an Association Namespace Element with no namespaceData set, only a namespace attribute set. Quickplans has been used as an example.
 `
 <association associatedXooMLDriver="" associatedXooMLFragment="Itinerary/XooML2.xml" localItem="Itinerary" displayText="Itinerary" associatedItem="Itinerary" ID="dc0559e5-c797-4386-b803-5a505ecd68bc">
 
-       <associationNamespaceData priority="1"/>
+       <associationNamespaceData xmlns="quickplans" priority="4">
 
 </association>
 `
 Notice how the tag/element is nested within the Association element. If it was a fragmentNamespace Element, it would be contained somewhere within the XooML fragment's <fragment></fragment>
-
-because of namespaceURI you can see another attribute similar to 'xmlns="example"'
 
 Adding in adding in namespaceData would result in the creation of a non-self-closing tag. <associationNameSpacedata> [YOUR DATA HERE] </associationNamespaceData> where in you can nest your own XML tags or enter XML literals.
 
