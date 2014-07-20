@@ -197,7 +197,7 @@ The following is an example of an Association Namespace Element with no namespac
 `
 Notice how the tag/element is nested within the Association element. If it was a fragmentNamespace Element, it would be contained somewhere within the XooML fragment's <fragment></fragment>
 
-namespaceURI has yet to be implemented, once it is, you can see another attribute similar to 'namespaceURI="itemMirrorApplication.com"'
+because of namespaceURI you can see another attribute similar to 'xmlns="example"'
 
 Adding in adding in namespaceData would result in the creation of a non-self-closing tag. <associationNameSpacedata> [YOUR DATA HERE] </associationNamespaceData> where in you can nest your own XML tags or enter XML literals.
 
