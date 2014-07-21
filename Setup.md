@@ -2,7 +2,7 @@ In order to begin developing itemMirror you first need to get the code and insta
 
 # Retrieving the Source Code
 Install git for you're local machine if it's not installed
-- For Windows: Install [Sourcetree](http://sourcetreeapp.com/), a powerful git GUI clien
+- For Windows: Install [Sourcetree](http://sourcetreeapp.com/), a powerful git GUI client
 - For Macs: Git is typically installed by default, check by executing `git` in a terminal. If it isn't then [follow this guide](http://burnedpixel.com/blog/setting-up-git-and-github-on-your-mac/).
 - For Linux: It is highly likely that git is already installed, but if not, then use the package manager to install it. For debian based distributions, this is `sudo apt-get install git`.
 
