@@ -173,13 +173,13 @@ Delete association also deletes physical files pertaining to an association.
 Move, Copy, Cut, and Paste are now supported,
 
 Clipboard Style
-- [cutAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_cutAssociation)
-- [copyAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_copyAssociation)
-- [pasteAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_pasteAssociation)
+- [cutAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_cutAssociation)
+- [copyAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_copyAssociation)
+- [pasteAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_pasteAssociation)
 
 Direct Move and Copy Style
-- [duplicateAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_duplicateAssociation)
-- [moveAssociation](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_moveAssociation)
+- [duplicateAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_duplicateAssociation)
+- [moveAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_moveAssociation)
 
 see Documentation for further details
 
@@ -203,29 +203,29 @@ Adding in adding in namespaceData would result in the creation of a non-self-clo
 Everytime you wish to work with namespace attributes, you'll need to create a URI that's probably unique to your application. A good way of doing this is to use a URL address that is for that application. 
 
 **Check if exists**
-[hasAssociationNamespace](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_hasAssociationNamespace)
-[hasFragmentNamespace](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_hasFragmentNamespace)
+[hasAssociationNamespace](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_hasAssociationNamespace)
+[hasFragmentNamespace](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_hasFragmentNamespace)
 
 **List Attributes** 
-[listAssociationNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
-[listFragmentNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
+[listAssociationNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
+[listFragmentNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
 
 **Get value from Attribute**
-[getFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getFragmentNamespaceAttribute)
-[getAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getAssociationNamespaceAttribute)
+[getFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getFragmentNamespaceAttribute)
+[getAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationNamespaceAttribute)
 
 **Get Namespace Data (Nested Content)**
-[getAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getAssociationNamespaceData)
-[getFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_getFragmentNamespaceData)
+[getAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationNamespaceData)
+[getFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getFragmentNamespaceData)
 
 **Set**
-[setAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setAssociationNamespaceAttribute)
-[setAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setAssociationNamespaceData)
-[setFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setFragmentNamespaceAttribute)
-[setFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_setFragmentNamespaceData)
+[setAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationNamespaceAttribute)
+[setAssociationNamespaceData](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationNamespaceData)
+[setFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setFragmentNamespaceAttribute)
+[setFragmentNamespaceData](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setFragmentNamespaceData)
 
 **Delete**
-[removeAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_removeAssociationNamespaceAttribute)
-[removeFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirrorWebClient/classes/ItemMirror.html#method_removeFragmentNamespaceAttribute)
+[removeAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_removeAssociationNamespaceAttribute)
+[removeFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_removeFragmentNamespaceAttribute)
 Namespace data can be set to "" blank or its content can be read, selectively removed, and then set.
 Although attributes can be removed. There is currently no way to remove namespace elements without removing the XooMLfragment or removing the file or folder it's associated with.
