@@ -170,15 +170,9 @@ function createAssociation(itemMirror, options) {
 
 Delete association also deletes physical files pertaining to an association.
 
-Move, Copy, Cut, and Paste are now supported,
+Move and Copy are now supported,
 
-Clipboard Style
-- [cutAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_cutAssociation)
 - [copyAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_copyAssociation)
-- [pasteAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_pasteAssociation)
-
-Direct Move and Copy Style
-- [duplicateAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_duplicateAssociation)
 - [moveAssociation](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_moveAssociation)
 
 see Documentation for further details
