@@ -6,7 +6,17 @@ ItemMirror is designed as a library that gives users the ability to interact wit
 
 # What is an "Item"?
 
-An "item" in ItemMirror could be one of three different associations:
+There are two different types of items in ItemMirror
+
+## Non-Grouping Item
+
+These are singular items that have no other types of items. These are analogous to files in a file system, but can represent whatever works for the platform. For instance
+
+## Grouping Item
+
+These are items that contain other items (either grouping or non-grouping items). These are analogous to folders in a file system. Of course, just as with non-grouping items, these can represent far more than folders.
+
+## Associations
 
 1. Association: The most basic type of association.
 2. Phantom Association: Like a regular association, but instead of being an association, it's a link to an association. It's a lot like a desktop shortcut, it's just a pointer to the real association.
