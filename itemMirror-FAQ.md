@@ -11,3 +11,19 @@ An "item" in ItemMirror could be one of three different associations:
 1. Association: The most basic type of association.
 2. Phantom Association: Like a regular association, but instead of being an association, it's a link to an association. It's a lot like a desktop shortcut, it's just a pointer to the real association.
 3. Grouping Item: This is an association that contains other items. The most common type of grouping item is a folder, but ItemMirror is designed to be flexible enough to allow for other representations of groups.
+
+# How Does it Work?
+
+ItemMirror is the javascript library that is used to create and interact with the information in the more abstract form. However, in order to actually do anything, it first has to take the data on the platform and exchange it in a more communicable form. Each storage platform has three specific drivers that are required for it to work with the ItemMirror ecosystem.
+
+## Item Driver
+
+The item driver is used to actually perform "real" operations on a storage platform. For instance, the Dropbox item driver allows it to write / copy / delete files.
+
+## XooML Driver
+
+The XooML driver is used for persisting the XooML on the actual storage platform. In some cases, this is almost identical to the item driver for the same platform, but it's kept as a separate driver to allow for the flexibility as different types of platforms are introduced.
+
+## Sync Driver
+
+The Sync Driver is used for handling the oddities that are introduced by having an abstraction on top of a storage platform. The sync driver relies on both the XooML and item driver for a platform, and independent of the actual platform. This means that the same sync driver can be used for a variety of platforms if the syncing process works.
