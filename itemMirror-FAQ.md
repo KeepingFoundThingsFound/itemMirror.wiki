@@ -4,6 +4,10 @@ ItemMirror is a way to take back the information that we have scattered througho
 
 ItemMirror is designed as a library that gives users the ability to interact with their information, without worrying about _where_ or _how_ that information is stored. It's also designed so that it can use different information platforms together. This means you could interact with information in Google Drive and Dropbox without any issues at all.
 
+# Why not just use Dropbox/Skydrive/Google Drive?
+
+ItemMirror sacrifices depth for breadth. If you were to design an application exclusively around one platform, then you would have access to features specific to that platform. However, you limit your application because the user then has to that platform. With ItemMirror, the platform is completely irrelevant. The focus is on the interaction of information not only on individual platforms, but between them.
+
 # What is an "Item"?
 
 There are two different types of items in ItemMirror
