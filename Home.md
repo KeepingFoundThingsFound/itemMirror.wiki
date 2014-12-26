@@ -9,8 +9,6 @@ From this wiki will come guidelines for use of itemMirror objects (and their met
 
 For more on the [itemMirror API](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)
 
-For a more succinct listing of itemMirror methods, see also <yui documentation?>
+Before doing any sort of development on the ItemMirror library, take a look at the [setup](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Setup), which details how to install the various libraries needed for core development of ItemMirror.
 
-This is a test page for now, but will eventually be replaced with a more helpful and descriptive page.
-
-Currently, this wiki will just consist of documentation for the methods of ItemMirror. Eventually it will be extended with helpful examples, tutorials, and diagrams. For now though, we're just keeping things simple.
+Currently, this wiki details why ItemMirror can be used in an application, a tutorial for how to use ItemMirror, as well as how each of the components work internally. The wiki will be extended and developed over time.
