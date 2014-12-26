@@ -43,6 +43,6 @@ The item driver is used to actually perform "real" operations on a storage platf
 
 The XooML driver is used for persisting the XooML on the actual storage platform. In some cases, this is almost identical to the item driver for the same platform, but it's kept as a separate driver to allow for the flexibility as different types of platforms are introduced.
 
-## Sync Driver
+## [Sync Driver](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Sync-Driver)
 
 The Sync Driver is used for handling the oddities that are introduced by having an abstraction on top of a storage platform. The sync driver relies on both the XooML and item driver for a platform, and independent of the actual platform. This means that the same sync driver can be used for a variety of platforms if the syncing process works.
