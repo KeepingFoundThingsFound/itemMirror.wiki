@@ -5,3 +5,5 @@ The methods that path driver provides allow paths to be joined, split, formatted
 
 # Future Work
 Currently, the path separator is "/". It isn't possible to specify a different kind of separator, but it may be useful optionally specify a different one as a parameter to the methods.
+
+Internally, path driver is just manipulating a string that represents a path. A better representation would be an ordered array of folders, that can then be stringified. This would allow for a variety of different paths, and be more flexible for extensions that are required for different paths.
