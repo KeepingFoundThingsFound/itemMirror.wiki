@@ -6,7 +6,10 @@ ItemMirror is designed as a library that gives users the ability to interact wit
 
 # Why not just use Dropbox/Skydrive/Google Drive?
 
-ItemMirror sacrifices depth for breadth. If you were to design an application exclusively around one platform, then you would have access to features specific to that platform. However, you limit your application because the user then has to that platform. With ItemMirror, the platform is completely irrelevant. The focus is on the interaction of information not only on individual platforms, but between them.
+ItemMirror sacrifices depth for breadth. If you were to design an application exclusively around one platform, then you would have access to features specific to that platform. However, you then limit your application because the user then has to that platform. With ItemMirror, the platform is completely irrelevant. The focus is on the interaction of information not only on individual platforms, but between them.
+
+## What Platforms are Currently Supported?
+Dropbox is the only platform that is supported as of now. However, ItemMirror is designed such that as soon as another platform is supported, it should be able to instantly allow for use of that new platform. Some changes will need to be made to Dropbox-only ItemMirror apps, but after this transition it will no longer be necessary. Additionally, this transition should be minimal, as only the code supporting session startup will need to be modified.
 
 # What is an "Item"?
 
