@@ -41,7 +41,7 @@ ItemMirror is the javascript library that is used to create and interact with th
 
 The item driver is used to actually perform "real" operations on a storage platform. For instance, the Dropbox item driver allows it to write / copy / delete files.
 
-## XooML Driver
+## [XooML Driver](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/XooML-Driver)
 
 The XooML driver is used for persisting the XooML on the actual storage platform. In some cases, this is almost identical to the item driver for the same platform, but it's kept as a separate driver to allow for the flexibility as different types of platforms are introduced.
 
