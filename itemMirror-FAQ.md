@@ -11,13 +11,12 @@ ItemMirror sacrifices depth for breadth. If you were to design an application ex
 ## What Platforms are Currently Supported?
 Dropbox is the only platform that is supported as of now. However, ItemMirror is designed such that as soon as another platform is supported, it should be able to instantly allow for use of that new platform. Some changes will need to be made to Dropbox-only ItemMirror apps, but after this transition it will no longer be necessary. Additionally, this transition should be minimal, as only the code supporting session startup will need to be modified.
 
-# What is an "Item"?
-
-There are two different types of items in ItemMirror
+# What is an "Item" in ItemMirror?
+The items in ItemMirror are representations of the actual items on the storage platform. Some of them are actual 1:1 representations of the objects that the storage platform has. However, items could also be links to other items.
 
 ## Non-Grouping Item
 
-These are singular items that have no other types of items. These are analogous to files in a file system, but can represent whatever works for the platform. For instance
+These are singular items that have no other types of items. These are analogous to files in a file system, but can represent whatever works for the platform. For instance by manipulating 
 
 ## Grouping Item
 
@@ -30,6 +29,9 @@ Fragments are how ItemMirrors persist. XooML is used to store the actual informa
 ## Associations
 
 Associations are the meat and potatoes of ItemMirror. Associations are part of a given fragment, and don't exist alone. Associations have a set of properties which are visible to all ItemMirror applications, but like fragments, can have namespace data and namespace attributes. This allows individual applications to prosper, but prevents ItemMirror applications from stepping over each other (so long as the namespace is unique to applications or a standard).
+
+### Phantom Associations
+These are associations that don't exist on the actual storage platform. Instead they are stored internally within the XooML. A phantom association can be a link to any other association. These are very useful for creating links between platforms! It for instance, would allow you to add a Google Drive folder to a Dropbox folder. It could also link to something more general, like a webpage.
 
 # How Does it Work?
 
