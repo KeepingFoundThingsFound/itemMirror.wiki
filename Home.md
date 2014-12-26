@@ -1,5 +1,7 @@
 Welcome to the itemMirror.
 This wiki is geared towards a core team of developers working on code base for support of itemMirror objects, their methods and drivers to target various storing applications  such as Dropbox, OneDrive, Google Drive and Box.
+
+If you have no idea what ItemMirror is and want a better understanding, take a look at the [FAQ](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/itemMirror-FAQ)
 This wiki will deal with important issues concerning  the interplay between the 3 driver types -- itemDriver, xoomlDriver and syncDriver -- and their use to insure that:
 
 1. a XooML2 fragment ("xooml2.xml"  file typically) accurately reflects the reality of the grouping item (very often but not necessarily a folder) that it is meant to "mirror".
