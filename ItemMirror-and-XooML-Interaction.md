@@ -1,4 +1,4 @@
-# SyncDriver
+# [SyncDriver](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Sync-Driver)
 The syncDriver works with the xoomlDriver & itemDriver to insure that the XooML fragment (“xooml2.xml”) reflects the “reality” of the actual contents of the grouping item (“Folder A”)
 
 
