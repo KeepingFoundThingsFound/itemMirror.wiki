@@ -25,7 +25,7 @@ It's important to use a linting tool on javascript especially, because it's quit
 ## [YUIDoc](http://yui.github.io/yuidoc/)
 Not to be confused with YUI(https://yuilibrary.com/), YUIDoc is a part of YUI that acts as a documentation generator. YUIDoc allows us to write documentation directly within the code, and then parses that into publishable HTML. YUIDoc allows for easy to access documentation that's always up to date, because if any code changes, then the documentation for that code should change along with it. The latest API docs should be generated as HTML in the folder `./documentation`. Run `grunt document` just to make sure everything is up to date first.
 
-## [Requirejs](http://requirejs.org/) and [[Almond](https://github.com/jrburke/almond)
+## [Requirejs](http://requirejs.org/) and [Almond](https://github.com/jrburke/almond)
 Requirejs is a necessary part of any large scale javascript application. Ordinary languages allow developers to define different functionality and organize it between files; but not javascipt. Requirejs allows javascript to be defined in separate modules, and then combined together in the end to create one publishable library. In ItemMirror, all of modules are located in `./scripts`.
 
 However, Requirejs can also be quite difficult to learn to use. While it's certainly helpful for organizing ItemMirror, it forces client applications to use Requirejs. For that reason, we use Almond as a way to eliminate Requirejs for clients, but allow us to use it for organization. Almond is a self-contained AMD library that's used as part of the Requirejs optimizer to make ItemMirror dependency-free.
