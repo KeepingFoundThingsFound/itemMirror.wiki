@@ -15,7 +15,7 @@ A couple popular solutions include:
 Back at the dropbox App Console, allow multiple users and type in a redirect URI.
 As of OAuth 2, valid redirect URI can either be an https TLS secured web server, or "http://localhost:xxxx/yourfolder/yourapp.html" for your local development environment
 If you have Windows 8, you can set apache to listen to port 80 and use "http://localhost/yourfolder/yourapp.html". If you're using Vista or 7,
-then you will have to pick a different port and replace xxxx to match. If you plan to use URL rewriting, different ports, or both a server and localhost, you can add multiple redirect URIs.
+then you will have to pick a different port and replace xxxx to match. If you plan to use URL rewriting, different ports, or both a server and localhost, you can add multiple redirect URIs. It is, however, extremely important that the path is input exactly.
 
 In our code, ItemMirror extends the unofficial dropbox javascript API
 https://github.com/dropbox/dropbox-js
