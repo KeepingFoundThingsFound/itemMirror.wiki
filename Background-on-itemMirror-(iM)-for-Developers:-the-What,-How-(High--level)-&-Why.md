@@ -1,9 +1,3 @@
-<div class="WordSection1">
-
-itemMirror (iM) for Developers:
-
-the What, How (High -level) & Why
-
 **Summary:** _itemMirror_ (iM) is a JavaScript framework providing developers with a uniform, simple way to access and work with information as organized into folders in either Dropbox or Google Drive (with support for more cloud store services on the way). <span style="mso-spacerun:yes"> </span>
 
 Furthermore, iM provides a customizable, extensible and shareable way to associate metadata (persisted as XML) with folders and their contents. Folders can appear and behave in all sorts of new and interesting ways – for example, as **mind maps, fantasy maps**, or **picture collages**. <span style="mso-spacerun:yes"> </span>Folders can represent **people** (friends & loved ones) , **places** (home, workplace, dream place), **projects** and<span style="mso-spacerun:yes"> </span> **plans** (what do you want to do today, tomorrow, this year & beyond?).
