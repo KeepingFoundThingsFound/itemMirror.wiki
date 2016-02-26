@@ -35,6 +35,8 @@
 
 ## Initializing Cloud Stores
 
+Before diving into actually creating an itemMirror application, it's important to create an application profile on any stores we want to use.
+
 ***
 
 ## iM Basics
