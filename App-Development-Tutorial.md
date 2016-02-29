@@ -39,9 +39,14 @@ There are just a few things we need to take care of before we can actually start
 
 ### Dependancies
 
-In order for itemMirror to run properly, you need to ensure you have the proper libraries implemented:
+In order for itemMirror to run properly, you need to ensure you have the proper libraries installed:
 
 - item-mirror.js
+  - Found right here at [https://github.com/KeepingFoundThingsFound/itemMirror/](https://github.com/KeepingFoundThingsFound/itemMirror/)
+- The official Dropbox Library, dropbox.js
+  - Found at [https://github.com/lavelle/dropbox](https://github.com/lavelle/dropbox)
+- A link to Google Drive Client Library, client.js
+  - Found at [https://apis.google.com/js/client.js](https://apis.google.com/js/client.js)
 
 ###Initializing Cloud Stores
 
@@ -56,9 +61,11 @@ Before diving into actually creating an itemMirror application, it's important t
 1. Create an app on the Dropbox API with full dropbox permissions on your [App Console](https://www.dropbox.com/developers/apps/create)
 2. Allow for users other than yourself to connect to their Dropbox through your app by pressing the "Enable Additional Users" button to the right of "Development Users". At first, this only allows 100 different individuals to connect to your app - but this can be expanded later by applying for production.
 3. Take note of your 15-character app and secret keys, these will be needed to authorize your app in your code.
-4. Put the full URL of wherever you're going to put your oAuth Receiver code
+4. Put the full URL of wherever you're going to put your oAuth Receiver code (more on this in the section below).
 
 **Connecting Your App to Dropbox**
+
+
 
 ***
 
