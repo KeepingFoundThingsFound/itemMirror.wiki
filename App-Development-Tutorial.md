@@ -59,113 +59,7 @@ Before diving into actually creating an itemMirror application, it's important t
 1. Create an app on the Dropbox API with full dropbox permissions on your [App Console](https://www.dropbox.com/developers/apps/create)
 2. Allow for users other than yourself to connect to their Dropbox through your app by pressing the "Enable Additional Users" button to the right of "Development Users". At first, this only allows 100 different individuals to connect to your app - but this can be expanded later by applying for production.
 3. Take note of your 15-character app and secret keys, these will be needed to authorize your app in your code.
-4. Put the full URL of wherever you're going to put your oAuth Receiver code (more on this in the section below).
-
-**Connecting Your App to Dropbox**
-
-Now that we have our app profile created on Dropbox's site it's time for us to actually put the logic in place for our application to get file information from Dropbox when the user signs in. We're going to accomplish this by linking a button on our page to a function that opens a pop-up window for the user to log in to dropbox.
-
-**Creating a Simple oAuth Pop-Up Window**
-
-First, we're going to need to create a simple html page that authorizes the user's Dropbox account. Accomplishing this is as simple as making a small html page that calls Dropbox.AuthDriver.Popup.oauthReceiver().
-Here's an example of a page you might make : 
-
-
-```
-<!DOCTYPE html>
-<html lang="en">
-<head>
-// Make sure to load the correct path to wherever your dropbox script is!
-<script src="../../bower_components/dropbox-build/dropbox.js" type="text/javascript"></script>
-<script type="text/javascript">
-// This command deals with the popup logic
-Dropbox.AuthDriver.Popup.oauthReceiver();
-</script>
-</head>
-<body>
-// A simple success message to the user
-<h1>Dropbox sign-in successful</h1>
-<p>Please close this window.</p>
-</body>
-</html>
-```
-
-**Creating a Dropbox Client Object**
-
-Now that we have our sign-in page set up, all we need to is route the user to that page and save the information we receive for use in our application. To begin, we need to create a Dropbox client instance when the user first opens up our page. This is accomplished by passing a JSON object with our app's key and secret key into Dropbox API's client object. We then need to set up the driver to open up our popup page when it starts the authentication process. As well as making the Dropbox Client object, it'll be important to make some global variables for use in other places in the app.
-This is what that process might look like:
-```
-//Global Variables
-var store, // The current store, will be important for integrating Google Drive authentication later
-    dropboxClientCredentials, // Credentials used to authenticate Dropbox Client
-    dropboxClient, // Dropbox Client object
-    authenticatedClient = null; // Variable we'll set to the authenticated Dropbox Client after authentication is successful
-
-// Creating the JSON object with our (example) app keys
-dropboxClientCredentials = {
-	key: 2jxsw4examplep7,
-	secret: 6bd9lexample4b0
-};
-
-// Make an new instance of a Dropbox Client with our credentials
-dropboxClient = new Dropbox.Client(dropboxClientCredentials);
-
-// Tell the client to open up our popup on authentication
-dropboxClient.authDriver(new Dropbox.AuthDriver.Popup({
-	receiverUrl: ./thefilepathtopopupwindowhtml/oauthreciever.html
-}));
-```
-
-**NOTE :** It's never good practice to include your apps keys and receiver URL in your JavaScript itself - instead make a config file with all of this information in it to make your keys more secure.
-
-**Additional Dropbox Functions**
-
-It might be important to have access to some other simple Dropbox Client functions, so we'll make some!
-
-Disconnecting The Dropbox Client:
-```
-// Signs current client out of Dropbox
-function disconnectDropbox() {
-	dropboxClient.signOut();
-}
-```
-
-Getting the Current Client Object:
-```
-// Returns current client (if there is one)
-function getClient() {
-	return authenticatedClient;
-}
-```
-
-**Button Logic**
-
-Now it's time to actually link the button to the Dropbox popup page:
-
-```
-function connectDropbox() {
-    // Set the
-    store = "Dropbox";
-        // If there is already an authenticated client, don't try to authenticate again
-	if(authenticatedClient) {
-		console.log('Dropbox authenticated');
-	} else {
-		console.log('Dropbox authenticating...');
-		dropboxClient.authenticate(function (error, client) {
-                        // If an error occurs in authentication, log it
-			if(error) {
-				console.log('Dropbox failed to authenticate');
-			} else {
-                                // Set global variable to authenticated client
-				authenticatedClient = client;
-				console.log('Dropbox authenticated');
-                                // Construct the root itemMirror object (more on this in next section)
-				constructIMObject(store);
-			}
-		});
-	}
-}
-```
+4. Put the full URL of wherever you're going to put your oAuth Receiver code.
 
 **Common Dropbox Issues**
 
@@ -202,7 +96,7 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
         // Set the global variable to the new itemMirror object
 	im = newMirror;
 
-        // Then do whatever displaying of the 
+        // Display the associations on your page
         }
     });
 }
@@ -212,7 +106,105 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
 
 **Displaying Associations on Page**
 
-This newly constructed itemMirror contains associations representing all of the files and folders on your chosen root level of your cloud store. Now all that needs to be done is to use this information to display the information accordingly on your page. To do this, we're going to use 
+This newly constructed itemMirror contains associations representing all of the files and folders on your chosen root level of your cloud store. Now all that needs to be done is to use this information to display the information accordingly on your page. To do this, we're going to use the [listAssociations](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listAssociations) and [getAssociationDisplayText](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationDisplayText) methods.
+The listAssociations method returns an array of GUIDs (Globally Unique IDs if you've forgotton), one for each association at the current level of your cloud store. The getAssociationDisplayText method  is passed in a GUID, and returns that item's "DisplayText". This DisplayText originally is what the name of the association is in the cloud store, but can be changed to fit any of your application's needs (i.e. in-place editing, visited later) by calling the [setAssociationDisplayText](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationDisplayText) method. This DisplayText persists from session to session and is saved in the XooML.
+
+In our example, we're going to display our associations as simple divs on the page:
+
+```
+// Save the array of guids into its own variable (usually global)
+var associations = im.listAssociations;
+var displayArea = $("#displayArea");
+printAssociations(associations, displayArea);
+
+// Loops through each of the associations in the iM object, and appends them onto the given jQuery object
+function printAssociations(associationList, appendingElement) {
+    // Loop through each association
+    for(var i = 0; i < associationList.length; i++) {
+        var guid = associationList[i];
+        var displayText = im.getAssociationDisplayText(guid);
+        var html = "<div im-guid='" + guid + "' class='association>'
+                       <p>" + displayText + "</p>
+                    </div>";
+        appendingElement.append(html);
+    }
+}
+```
+
+Now each association is displayed one after the other after the element with the id of 'displayArea'.
+
+**Sorting Associations into Grouping and Non-Grouping Items**
+
+While having a basic view of each association is important - it's equally important for the user to be able to distinguish the difference between a grouping item that "contains" other elements (such as a folder), and a non grouping item (such as a file). Fortunately, itemMirror's [isAssociationAssociatedItemGrouping method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_isAssociationAssociatedItemGrouping) can be called to determine if an association is a grouping item. This method returns "true" in the case the the association is a grouping item, and false otherwise.
+
+By using this method, we can slightly tweak our existing code in order to separate the associations into grouping items and non-grouping items:
+
+```
+// Save the array of guids into its own variable (usually global)
+var associations = im.listAssociations;
+// Initializes empty arrays for each type of association
+var groupingItems = [];
+var nonGroupingItems = [];
+
+// Loops through all the associations and pushes them into their correct arrays
+for(var i = 0; i < associations.length; i++) {
+    if(im.isAssociationAssociatedItemGrouping(associations[i])) {
+        groupingItems.push(associations[i]);
+    } else {
+        nonGroupingItems.push(associations[i]);
+    }
+}
+
+var nonGroupingDisplayArea = $("#nonGroupingDisplayArea");
+var groupingDisplayArea = $("#groupingDisplayArea");
+
+// Prints out associations
+printAssociations(groupingItems, groupingDisplayArea);
+printAssociations(nonGroupingItems, nonGroupingDisplayArea);
+
+// Loops through each of the associations in the iM object, and appends them onto the given jQuery object
+function printAssociations(associationList, appendingElement) {
+    // Loop through each association
+    for(var i = 0; i < associationList.length; i++) {
+        var guid = associationList[i];
+        var displayText = im.getAssociationDisplayText(guid);
+        var html = "<div im-guid='" + guid + "' class='association>'
+                       <p>" + displayText + "</p>
+                    </div>";
+        appendingElement.append(html);
+    }
+}
+```
+
+Now instead of one jumble of grouping and non-grouping items, both types of associations are appended to a different element depending on if they are a grouping item or not.
+
+### Navigating between itemMirror Objects
+
+**Traveling Down into an Association**
+Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem). This method takes in a GUID of a valid grouping item in the current itemMirror object, and creates a new itemMirror object from that GUID. 
+
+An example of a function that navigates to a new mirror might look something like this:
+
+```
+function navigateMirror(guid) {
+    // Create a new a itemMirror from the current one
+    im.createItemMirrorForAssociatedGroupingItem(guid, function(error, newMirror) {
+	if(!error) {
+            // If there are no errors, set the current itemMirror to the newly-created one
+	    im = newMirror;
+
+            // Then, add logic to update your page to reflect this change            
+
+        } else {
+            console.log(error);
+        }
+    });
+}
+```
+
+As you can see, it really is quite simple to navigate into an associated grouping item!
+
+**Traveling to a Parent itemMirror Object (i.e. "Back Button")**
 
 ***
 
