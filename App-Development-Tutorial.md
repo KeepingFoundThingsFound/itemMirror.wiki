@@ -24,8 +24,6 @@
   - Example of in-place editing functionality (FolderDocs)
   - Example of drag & drop X/Y positioning (PictureProjector)
   - Other examples (Tagether/Knitter)
-- Integration with Angular / MVC framework
-  - Can borrow / point to certain areas of Caleb's iM Angular tutorial
 
 ***
 
@@ -181,6 +179,40 @@ Invalid URL:
 ***
 
 ## iM Basics
+
+### Rendering an itemMirror Object on a Web Site
+
+The very core and most basic operation of itemMirror is representing the current cloud store as an itemMirror object. In this first step we are going to:
+- Construct the root itemMirror object
+- Show all of the associations of the root itemMirror object on the page
+- Sort the associations into grouping items and non-grouping items
+
+**Constructing the Root itemMirror Object**
+
+The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
+Here's an example of using the constructor :
+
+```
+// When creating the ItemMirror object, the first argument is a string specifying the cloud store you're using
+// and the second argument is the callback function which will be executed after that iM object is created
+var im = new ItemMirror("Dropbox", function(error, newMirror) {
+    if(error) {
+        console.log(error);
+    } else {
+        // Set the global variable to the new itemMirror object
+	im = newMirror;
+
+        // Then do whatever displaying of the 
+        }
+    });
+}
+```
+**NOTE :** Just because this is the "root" itemMirror object of your project, doesn't necessarily mean that it needs to initialize to the "root" of your cloud store. In many cases it might make more sense to start your user at some other point (i.e. some sort of "save where you left off" feature). This will be talked about in more detail later.
+
+
+**Displaying Associations on Page**
+
+This newly constructed itemMirror contains associations representing all of the files and folders on your chosen root level of your cloud store. Now all that needs to be done is to use this information to display the information accordingly on your page. To do this, we're going to use 
 
 ***
 
