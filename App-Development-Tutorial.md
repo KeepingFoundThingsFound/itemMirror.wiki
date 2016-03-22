@@ -181,19 +181,20 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 ### Navigating between itemMirror Objects
 
 **Traveling Down into an Association**
-Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem). This method takes in a GUID of a valid grouping item in the current itemMirror object, and creates a new itemMirror object from that GUID. 
+
+Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem) to create a new itemMirror object to "travel to". This method takes in a GUID of a valid grouping item in the current itemMirror object and creates a new itemMirror object from that GUID. Then, once the object has been created, the state of the application just needs to be refreshed to reflect this new iM object (just as you did for the root iM object).
 
 An example of a function that navigates to a new mirror might look something like this:
 
 ```
 function navigateMirror(guid) {
-    // Create a new a itemMirror from the current one
+    // Create a new a itemMirror from a grouping item of the current one 
     im.createItemMirrorForAssociatedGroupingItem(guid, function(error, newMirror) {
 	if(!error) {
             // If there are no errors, set the current itemMirror to the newly-created one
 	    im = newMirror;
 
-            // Then, add logic to update your page to reflect this change            
+            // Then, add logic to update your page's state to reflect this change           
 
         } else {
             console.log(error);
@@ -205,6 +206,8 @@ function navigateMirror(guid) {
 As you can see, it really is quite simple to navigate into an associated grouping item!
 
 **Traveling to a Parent itemMirror Object (i.e. "Back Button")**
+
+Once you've traveled down the folder hierarchy, it's important to also allow the user to travel back up through the itemMirror objects. Fortunately, each itemMirror object that is created stores its creator (except for the root object which stores "null"). This object can be accessed via the  
 
 ***
 
