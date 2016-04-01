@@ -11,7 +11,7 @@ Now that we have our app profile created on Dropbox's site it's time for us to a
 First, we're going to need to create a simple html page that authorizes the user's Dropbox account. Accomplishing this is as simple as making a small html page that calls Dropbox.AuthDriver.Popup.oauthReceiver().
 Here's an example of a page you might make : 
 
-```
+```js
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,7 +38,8 @@ Dropbox.AuthDriver.Popup.oauthReceiver();
 
 Now that we have our sign-in page set up, all we need to is route the user to that page and save the information we receive for use in our application. To begin, we need to create a Dropbox client instance when the user first opens up our page. This is accomplished by passing a JSON object with our app's key and secret key into Dropbox API's client object. We then need to set up the driver to open up our popup page when it starts the authentication process. As well as making the Dropbox Client object, it'll be important to make some global variables for use in other places in the app.
 This is what that process might look like:
-```
+
+```js
 //Global Variables
 var store, // The current store, will be important for integrating Google Drive authentication later
     dropboxClientCredentials, // Credentials used to authenticate Dropbox Client
@@ -47,8 +48,8 @@ var store, // The current store, will be important for integrating Google Drive 
 
 // Creating the JSON object with our (example) app keys
 dropboxClientCredentials = {
-	key: 2jxsw4examplep7,
-	secret: 6bd9lexample4b0
+	key: '2jxsw4examplep7',
+	secret: '6bd9lexample4b0'
 };
 
 // Make an new instance of a Dropbox Client with our credentials
@@ -69,7 +70,8 @@ dropboxClient.authDriver(new Dropbox.AuthDriver.Popup({
 It might be important to have access to some other simple Dropbox Client functions, so we'll make some!
 
 Disconnecting The Dropbox Client:
-```
+
+```js
 // Signs current client out of Dropbox
 function disconnectDropbox() {
 	dropboxClient.signOut();
@@ -77,7 +79,8 @@ function disconnectDropbox() {
 ```
 
 Getting the Current Client Object:
-```
+
+```js
 // Returns current client (if there is one)
 function getClient() {
 	return authenticatedClient;
@@ -90,7 +93,7 @@ function getClient() {
 
 Now it's time to actually link the button to the Dropbox popup page:
 
-```
+```js
 function connectDropbox() {
     // Set the
     store = "Dropbox";
