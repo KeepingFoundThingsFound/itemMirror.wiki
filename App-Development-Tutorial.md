@@ -170,7 +170,7 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 ### <a name='exercise1' >Exercise One: Your First iM Object </a>
 
 1. [Start a session with Dropbox](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#initCloudStores) (with root-level access)
-2. Create an iM object for the root folder
+2. [Create an iM object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#constructingRoot) for the root folder
 3. With reference to this object, display a simple list of all subfolders for the root folder. Note that this involves the following methods 
   - listAssociations to get list of GUIDs, one per association. 
   - For each GUID in the list:
