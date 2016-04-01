@@ -65,10 +65,11 @@ Invalid URL:
 
 ### Rendering an itemMirror Object on a Web Site
 
-The very core and most basic operation of itemMirror is representing the current cloud store as an itemMirror object. In this first step we are going to:
-- Construct the root itemMirror object
-- Show all of the associations of the root itemMirror object on the page
-- Sort the associations into grouping items and non-grouping items
+To use itemMirror, you will first construct an iM object for the root folder of your cloud store. The iM object mirrors the structure of the folder, and lets you view the contents of the folder indirectly. In this section, you will:
+
+1. Construct the root iM object
+2. Show all of the associations of the root iM object on the page
+3. Sort the associations into grouping items and non-grouping items
 
 ***
 
