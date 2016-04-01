@@ -70,6 +70,8 @@ The very core and most basic operation of itemMirror is representing the current
 - Show all of the associations of the root itemMirror object on the page
 - Sort the associations into grouping items and non-grouping items
 
+***
+
 **<a name='constructingRoot'>Constructing the Root itemMirror Object</a>**
 
 The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
@@ -92,6 +94,7 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
 ```
 **NOTE :** Just because this is the "root" itemMirror object of your project, doesn't necessarily mean that it needs to initialize to the "root" of your cloud store. In many cases it might make more sense to start your user at some other point (i.e. some sort of "save where you left off" feature). This will be talked about in more detail later.
 
+***
 
 **<a name='displayingAssociations'>Displaying Associations on Page</a>**
 
@@ -121,6 +124,8 @@ function printAssociations(associationList, appendingElement) {
 ```
 
 Now each association is displayed one after the other after the element with the id of 'displayArea'.
+
+***
 
 **<a name='sortingAssociations'>Sorting Associations into Grouping and Non-Grouping Items</a>**
 
@@ -167,6 +172,8 @@ function printAssociations(associationList, appendingElement) {
 
 Now instead of one jumble of grouping and non-grouping items, both types of associations are appended to a different element depending on if they are a grouping item or not.
 
+***
+
 ### <a name='exercise1' >Exercise One: Your First iM Object </a>
 
 1. [Start a session with Dropbox](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#initCloudStores) (with root-level access)
@@ -174,8 +181,8 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 3. With reference to this object, display a simple list of all subfolders for the root folder. Note that this involves the following methods 
   - listAssociations to get list of GUIDs, one per association. 
   - For each GUID in the list:
-    - isAssociationAssociatedItemGrouping (GUID)
-    - If TRUE then display getAssociationLocalItem (GUID)
+    - [isAssociationAssociatedItemGrouping (GUID)](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_isAssociationAssociatedItemGrouping)
+    - If TRUE then display [getAssociationLocalItem (GUID)](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationLocalItem)
   - Look at the display, compare with separate listing (in file manager or Dropbox) of contents of the root folder, and verify:
     - Each line represents a subfolder for the root folder.
     - Each subfolder in the root folder is represented by a line the display you have generated.
@@ -190,11 +197,12 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
   - Compare display with separate listing of contents of the root folder and verify:
     - Each line now represents a file (not subfolder) of the root folder
     - Conversely, each file in the root folder is represented by a line in the display.
-  - Instead of displaying getAssociationLocalItem, display instead the results of getAssociationDisplayText (GUID). Try both for associations for which “Grouping” is TRUE and for which “Grouping” is false.
+  - Instead of displaying getAssociationLocalItem, display instead the results of [getAssociationDisplayText (GUID)](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationDisplayText). Try both for associations for which “Grouping” is TRUE and for which “Grouping” is false.
     - How do these displays compare with those generated using “getAssociationLocalItem”?
     - Is there ever a time when displayText and localItem for the same association might have different values?
 5. Try all of the above only now through a session with Google Drive rather than Dropbox.
-  
+
+***
 
 ### Navigating between itemMirror Objects
 
