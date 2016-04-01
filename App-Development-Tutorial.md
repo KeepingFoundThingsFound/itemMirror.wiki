@@ -75,6 +75,9 @@ The very core and most basic operation of itemMirror is representing the current
 **<a name='constructingRoot'>Constructing the Root itemMirror Object</a>**
 
 The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
+
+**NOTE :** Right now the constructor for itemMirror is currently under construction (no pun intended), and an extra step needs to be added to ensure the correct store is entered. In essence, when a root iM object is created, an intermediary iM object is sent back with a choice of stores (i.e. google, dropbox). Usually, this would be used to ensure the correct drivers are used and would be resolved within
+
 Here's an example of using the constructor :
 
 ```
@@ -86,8 +89,18 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
     } else {
         // Set the global variable to the new itemMirror object
 	im = newMirror;
-
-        // Display the associations on your page
+        
+        // Due to the itemMirror constructor currently being under construction, we need to do this check
+        // when we create the root iM object so we can enter into the correct store
+        if(store) {
+            associations = im.listAssociations();
+            for(var i =0; i < associations.length; i++) {
+        	var displayText = im.getAssociationDisplayText(associations[i]);
+            	if(displayText == store) {
+            		navigateMirror(associations[i]);
+            	}
+            }
+        } 
     }
 });
 
