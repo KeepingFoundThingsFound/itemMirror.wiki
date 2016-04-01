@@ -1,29 +1,15 @@
 # Application Development Tutorial
 ## Table of Contents
 - [Introduction to iM](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#intro)
-- Initialization (Behind the scenes)
-  - Quick overview on getting app keys (app and secret) for Dropbox / Google Drive
-  - Point reader to documentation for using oAuth 2.0 (assuming they know how to authorize Dropbox / Google Drive)
-- iM Basics
-  - Very basic rendering of an iM object
-    - Show all associations on page
-    - Then, separate in to grouping items / non grouping items
-    - Introduction to DisplayText
-  - Navigation examples
-  - Create iM from associated grouping item
-  - Traverse back to parent (prev)
-  - Add Simple operations 
-    - Delete
-    - Rename
-    - Show in cloud store
-- Namespace attributes
-  - Create a new namespace attribute
-  - Access an existing namespace attribute
-  - Alter an existing namespace attribute
-- Adding additional functionality 
-  - Example of in-place editing functionality (FolderDocs)
-  - Example of drag & drop X/Y positioning (PictureProjector)
-  - Other examples (Tagether/Knitter)
+  - [Setup](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#setup)
+  - [Dependencies](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#dependencies)
+  - [Initializing Cloud Stores](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#initCloudStores)
+- [Lesson One: Your First iM Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson1)
+  - [Constructing the Root itemMirror Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#constructingRoot)
+  - [Displaying Associations on Page](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#displayingAssociations)
+  - [Sorting Associations into Grouping and Non-Grouping Items](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#sortingAssociations)
+- **[Exercise One: Your First iM Object]()**
+
 
 ***
 
@@ -31,11 +17,11 @@
 
 ***
 
-## Setup
+## <a name='setup'>Setup</a>
 
 There are just a few things we need to take care of before we can actually start creating our application. In this section we will go over exactly what needs to be in place before the first lines of code actually get written.
 
-### Dependancies
+### <a name='dependencies'>Dependencies</a>
 
 In order for itemMirror to run properly, you need to ensure you have the proper libraries installed:
 
@@ -46,7 +32,7 @@ In order for itemMirror to run properly, you need to ensure you have the proper 
 - A link to Google Drive Client Library, client.js
   - Found at [https://apis.google.com/js/client.js](https://apis.google.com/js/client.js)
 
-###Initializing Cloud Stores
+###<a name='initCloudStores'>Initializing Cloud Stores</a>
 
 Before diving into actually creating an itemMirror application, it's important to create an application profile in the app consoles of any stores we want to use. This will supply us with any app keys we might need in order for our application to safely connect to each store through their api.
 
@@ -72,7 +58,7 @@ Invalid URL:
 
 ***
 
-## iM Basics
+## <a name='lesson1'>Lesson One: Your First iM Object</a>
 
 ### Rendering an itemMirror Object on a Web Site
 
@@ -81,7 +67,7 @@ The very core and most basic operation of itemMirror is representing the current
 - Show all of the associations of the root itemMirror object on the page
 - Sort the associations into grouping items and non-grouping items
 
-**Constructing the Root itemMirror Object**
+**<a name='constructingRoot'>Constructing the Root itemMirror Object</a>**
 
 The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
 Here's an example of using the constructor :
@@ -104,7 +90,7 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
 **NOTE :** Just because this is the "root" itemMirror object of your project, doesn't necessarily mean that it needs to initialize to the "root" of your cloud store. In many cases it might make more sense to start your user at some other point (i.e. some sort of "save where you left off" feature). This will be talked about in more detail later.
 
 
-**Displaying Associations on Page**
+**<a name='displayingAssociations'>Displaying Associations on Page</a>**
 
 This newly constructed itemMirror contains associations representing all of the files and folders on your chosen root level of your cloud store. Now all that needs to be done is to use this information to display the information accordingly on your page. To do this, we're going to use the [listAssociations](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listAssociations) and [getAssociationDisplayText](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationDisplayText) methods.
 The listAssociations method returns an array of GUIDs (Globally Unique IDs if you've forgotton), one for each association at the current level of your cloud store. The getAssociationDisplayText method  is passed in a GUID, and returns that item's "DisplayText". This DisplayText originally is what the name of the association is in the cloud store, but can be changed to fit any of your application's needs (i.e. in-place editing, visited later) by calling the [setAssociationDisplayText](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationDisplayText) method. This DisplayText persists from session to session and is saved in the XooML.
@@ -133,7 +119,7 @@ function printAssociations(associationList, appendingElement) {
 
 Now each association is displayed one after the other after the element with the id of 'displayArea'.
 
-**Sorting Associations into Grouping and Non-Grouping Items**
+**<a name='sortingAssociations'>Sorting Associations into Grouping and Non-Grouping Items</a>**
 
 While having a basic view of each association is important - it's equally important for the user to be able to distinguish the difference between a grouping item that "contains" other elements (such as a folder), and a non grouping item (such as a file). Fortunately, itemMirror's [isAssociationAssociatedItemGrouping method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_isAssociationAssociatedItemGrouping) can be called to determine if an association is a grouping item. This method returns "true" in the case the the association is a grouping item, and false otherwise.
 
@@ -177,6 +163,14 @@ function printAssociations(associationList, appendingElement) {
 ```
 
 Now instead of one jumble of grouping and non-grouping items, both types of associations are appended to a different element depending on if they are a grouping item or not.
+
+### <a name='exercise1' >Exercise One: Your First iM Object </a>
+
+1. [Start a session with Dropbox](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#initCloudStores) (with root-level access)
+2. Create an iM object for the root folder
+3. With reference to this object, display a simple list of all subfolders for the root folder. Note that this involves the following methods 
+  - listAssociations to get list of GUIDs, one per association. 
+  - For each GUID in the list:
 
 ### Navigating between itemMirror Objects
 
