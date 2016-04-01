@@ -111,7 +111,7 @@ var im = new ItemMirror(store, function(error, newMirror) {
                        im = newMirror;
                        console.log("Root Folder = " + im);
 
-                       // Display or refresh view...
+                       // Logic to display or refresh view...
 
                    } else {
                        console.log(error);
