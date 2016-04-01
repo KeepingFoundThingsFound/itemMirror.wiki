@@ -29,7 +29,10 @@ There are just a few things we need to take care of before we can actually start
 In order for itemMirror to run properly, you need to ensure you have the proper libraries installed:
 
 - item-mirror.js
-  - Found right here at [https://github.com/KeepingFoundThingsFound/itemMirror/](https://github.com/KeepingFoundThingsFound/itemMirror/)
+  - Found right here at [https://github.com/KeepingFoundThingsFound/itemMirror/tree/decouple-drivers](https://github.com/KeepingFoundThingsFound/itemMirror/tree/decouple-drivers). However we will be using the "decouple-drivers" branch, so make sure to clone that branch. This can be done directly by using the command :
+```
+git clone -b decouple-drivers https://github.com/KeepingFoundThingsFound/itemMirror.git
+```
 - The official Dropbox Library, dropbox.js
   - Found at [https://github.com/lavelle/dropbox](https://github.com/lavelle/dropbox)
 - A link to Google Drive Client Library, client.js
@@ -49,6 +52,8 @@ Before diving into actually creating an itemMirror application, it's important t
 2. Allow for users other than yourself to connect to their Dropbox through your app by pressing the "Enable Additional Users" button to the right of "Development Users". At first, this only allows 100 different individuals to connect to your app - but this can be expanded later by applying for production.
 3. Take note of your 15-character app and secret keys, these will be needed to authorize your app in your code.
 4. Put the full URL of wherever you're going to put your oAuth Receiver code.
+
+**If you haven't authorized Dropbox with oAuth before, [here's an example of how to do so](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Connecting-Your-App-to-Dropbox)**
 
 **Common Dropbox Issues**
 
@@ -75,31 +80,42 @@ To use itemMirror, you will first construct an iM object for the root folder of 
 
 **<a name='constructingRoot'>Constructing an itemMirror Object for the Root Folder</a>**
 
-The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
+The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). Note that there will currently be discrepancies between the API and the version we will be using, as it is under construction.
+
+This root is constructed by creating an New ItemMirror(store, callback) where store is a string of either "Dropbox" or "Google Drive" depending on which cloud service you're using.
 
 Here's an example of using the constructor :
 
-```
+```js
 // When creating the ItemMirror object, the first argument is a string specifying the cloud store you're using
 // and the second argument is the callback function which will be executed after that iM object is created
-var im = new ItemMirror("Dropbox", function(error, newMirror) {
+var store = "Dropbox";
+var im = new ItemMirror(store, function(error, newMirror) {
     if(error) {
         console.log(error);
     } else {
         // Set the global variable to the new itemMirror object
-	im = newMirror;
+        im = newMirror;
+        console.log("Initial Return = " + im)
         
-        // Due to the itemMirror constructor currently being under construction, we need to do this check
-        // when we create the root iM object so we can enter into the correct store
-        if(store) {
-            associations = im.listAssociations();
-            for(var i =0; i < associations.length; i++) {
-        	var displayText = im.getAssociationDisplayText(associations[i]);
-            	if(displayText == store) {
-            		navigateMirror(associations[i]);
-            	}
+        // At the moment, creating the root iM object returns an object with two associations
+        // that correspond to the two supported stores. In the future this will be all done within
+        // the itemMirror code, but for now we need to add this extra step.
+        associations = im.listAssociations();
+        store = "Dropbox";
+        for(var i =0; i < associations.length; i++) {
+            var displayText = im.getAssociationDisplayText(associations[i]);
+            if(displayText == store) {
+            	im.createItemMirrorForAssociatedGroupingItem(im.associations[i], function(error, newMirror) {
+                   if(!error){ 
+                       im = newMirror;
+                       console.log("Root Folder = " + im);
+                   } else {
+                       console.log(error);
+                   }
+                });
             }
-        } 
+        }
     }
 });
 
