@@ -73,11 +73,9 @@ To use itemMirror, you will first construct an iM object for the root folder of 
 
 ***
 
-**<a name='constructingRoot'>Constructing the Root itemMirror Object</a>**
+**<a name='constructingRoot'>Constructing an itemMirror Object for the Root Folder</a>**
 
 The root itemMirror object is extremely important, as it is the launching point of the iM application. The user will be able to navigate to other iM representations of their cloud store from this initial iM object. It's generally a good idea to save this object as a global variable, as it will most likely be needed throughout the entire application. To initialize this root, we will be using the [itemMirror constructor](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html). 
-
-**NOTE :** Right now the constructor for itemMirror is currently under construction (no pun intended), and an extra step needs to be added to ensure the correct store is entered. In essence, when a root iM object is created, an intermediary iM object is sent back with a choice of stores (i.e. google, dropbox). Usually, this would be used to ensure the correct drivers are used and would be resolved within
 
 Here's an example of using the constructor :
 
@@ -106,7 +104,6 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
 });
 
 ```
-**NOTE :** Just because this is the "root" itemMirror object of your project, doesn't necessarily mean that it needs to initialize to the "root" of your cloud store. In many cases it might make more sense to start your user at some other point (i.e. some sort of "save where you left off" feature). This will be talked about in more detail later.
 
 ***
 
