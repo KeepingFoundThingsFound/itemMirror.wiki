@@ -1,4 +1,5 @@
 # Application Development Tutorial
+
 ## Table of Contents
 - [Introduction to iM](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#intro)
   - [Setup](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#setup)
@@ -8,7 +9,9 @@
   - [Constructing the Root itemMirror Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#constructingRoot)
   - [Displaying Associations on Page](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#displayingAssociations)
   - [Sorting Associations into Grouping and Non-Grouping Items](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#sortingAssociations)
-- **[Exercise One: Your First iM Object]()**
+- **[Exercise One: Your First iM Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise1)**
+
+**itemMirror API can be found [HERE](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)**
 
 
 ***
@@ -171,6 +174,27 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 3. With reference to this object, display a simple list of all subfolders for the root folder. Note that this involves the following methods 
   - listAssociations to get list of GUIDs, one per association. 
   - For each GUID in the list:
+    - isAssociationAssociatedItemGrouping (GUID)
+    - If TRUE then display getAssociationLocalItem (GUID)
+  - Look at the display, compare with separate listing (in file manager or Dropbox) of contents of the root folder, and verify:
+    - Each line represents a subfolder for the root folder.
+    - Each subfolder in the root folder is represented by a line the display you have generated.
+  - Speculate: why is the method called “isAssociationAssociatedItemGrouping”?
+    - What do you think “Association” means?
+    - What about “AssociatedItem”?
+    - What does it mean to be “Grouping”?
+4. Variations:
+  - For each GUID in the list:
+    - isAssociationAssociatedItemGrouping (GUID)
+    - but now, if FALSE then display getAssociationLocalItem (GUID)
+  - Compare display with separate listing of contents of the root folder and verify:
+    - Each line now represents a file (not subfolder) of the root folder
+    - Conversely, each file in the root folder is represented by a line in the display.
+  - Instead of displaying getAssociationLocalItem, display instead the results of getAssociationDisplayText (GUID). Try both for associations for which “Grouping” is TRUE and for which “Grouping” is false.
+    - How do these displays compare with those generated using “getAssociationLocalItem”?
+    - Is there ever a time when displayText and localItem for the same association might have different values?
+5. Try all of the above only now through a session with Google Drive rather than Dropbox.
+  
 
 ### Navigating between itemMirror Objects
 
