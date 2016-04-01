@@ -86,9 +86,9 @@ var im = new ItemMirror("Dropbox", function(error, newMirror) {
 	im = newMirror;
 
         // Display the associations on your page
-        }
-    });
-}
+    }
+});
+
 ```
 **NOTE :** Just because this is the "root" itemMirror object of your project, doesn't necessarily mean that it needs to initialize to the "root" of your cloud store. In many cases it might make more sense to start your user at some other point (i.e. some sort of "save where you left off" feature). This will be talked about in more detail later.
 
