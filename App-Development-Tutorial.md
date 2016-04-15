@@ -238,7 +238,11 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 
 **Traveling Down into an Association**
 
-Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem) to create a new itemMirror object to "travel to". This method takes in a GUID of a valid grouping item in the current itemMirror object and creates a new itemMirror object from that GUID. Then, once the object has been created, the state of the application just needs to be refreshed to reflect this new iM object (just as you did for the root iM object).
+Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem) to create a new itemMirror object to "travel to". 
+
+This method takes as an argument the ID (a GUID) of the association in the iM object that has as an associatedItem (and localItem) the name of a subfolder for which you want to create a new itemMirror object. If there is no localITem or this does not represent a subfolder, then the method will return an error. Check to be sure if you want by first invoking the isAssociationAssociatedItemGrouping method (with the same GUID as the ID).
+
+Once this new iM object has been created, your app can update the current display to show the contents of this new iM object (just as you did for the root iM object).
 
 An example of a function that navigates to a new mirror might look something like this:
 
