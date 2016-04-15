@@ -163,7 +163,7 @@ While having a basic view of each association is important - it's equally import
 
 By using this method, we can slightly tweak our existing code in order to separate the associations into grouping items and non-grouping items:
 
-```
+```js
 // Save the array of guids into its own variable (usually global)
 var associations = im.listAssociations;
 // Initializes empty arrays for each type of association
@@ -234,7 +234,9 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 
 ***
 
-### Navigating between itemMirror Objects
+## <a name='lesson2'>Lesson Two: Navigation and Metadata</a>
+
+### Navigation
 
 **Traveling Down into an Association**
 
@@ -246,7 +248,7 @@ Once this new iM object has been created, your app can update the current displa
 
 An example of a function that navigates to a new mirror might look something like this:
 
-```
+```js
 function navigateMirror(guid) {
     // Create a new a itemMirror from a grouping item of the current one 
     im.createItemMirrorForAssociatedGroupingItem(guid, function(error, newMirror) {
@@ -267,12 +269,81 @@ As you can see, it really is quite simple to navigate into an associated groupin
 
 **Traveling to a Parent itemMirror Object (i.e. "Back Button")**
 
-Once you've traveled down the folder hierarchy, it's important to also allow the user to travel back up through the itemMirror objects. Fortunately, each itemMirror object that is created stores its creator (except for the root object which stores "null"). This object can be accessed via the  
+Once you've traveled down the folder hierarchy, it's important to also allow the user to travel back up through the itemMirror objects. Fortunately, each itemMirror object that is created stores its creator (except for the root object which stores "null"). This object can be accessed via the [getCreator Method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getCreator). Note that this isn't it's "parent" per-say, as multiple itemMirrors can possibly link to the same one.
+
+A simple way of implementing a back navigation button is to get the current iM object's creator, set the global iM variable to the returned "previous" iM object, then refreshing the page's view accordingly.
+
+```js
+
+function navigatePrevious() {
+    var previous = im.getCreator();
+
+    // Check to see if there is a creator object
+    if(previous) {
+        im = previous;
+        
+        //Refresh iM display        
+
+    }
+}
+
+```
+
+### Namespace Attributes
+
+Namespace attributes are ways in which data can persist on the associations and fragment levels within and even __between__ multiple applications. As this information is stored in the XML, this information is specific to the itemMirror object and can be accessed regardless of which application builds the iM.
+
+The relevant methods are :
+
+- Fragment-Level
+  - [addFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_addFragmentNamespaceAttribute)
+  - [setFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setFragmentNamespaceAttribute)
+  - [getFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getFragmentNamespaceAttribute)
+  - [removeFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_removeFragmentNamespaceAttribute)
+  - [listFragmentNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listFragmentNamespaceAttributes)
+- Association-Level
+  - [addAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_addAssociationNamespaceAttribute)
+  - [getAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationNamespaceAttribute)
+  - [setAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationNamespaceAttribute)
+  - [removeAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_removeAssociationNamespaceAttribute)
+  - [listAssociationNamespaceAttributes](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_listAssociationNamespaceAttributes)
+
+Here's a simple example of how a namespace attribute might be created, changed, and deleted:
+
+```js
+// MyTrip
+
+var imDayOne; //Assume this is already set to the current iM fragment, representing a day on a vacation
+
+// Adding a namespace attribute with the variable name "Hotel" to the "MyTrip" namespace
+imDayOne.addFragmentNamespaceAttribute("Hotel", "MyTrip");
+
+// Setting that namespace to a hotel
+imDayOne.setFragmentNamespaceAttribute("Hotel", "Four Seasons", "MyTrip");
+
+// Getting the information just set
+console.log("On day one, we're going to stay at " + imDayOne.getFragmentNamespaceAttribute("Hotel", "MyTrip"));
+
+// Deciding to sleep in their car, the person no longer needs to keep track of their daily hotel
+imDayOne.removeFragmentNamespaceAttribute("Hotel", "MyTrip");
+
+
+```
+
+In the above example, had the "Hotel" namespace attribute not been removed, any application could've accessed which hotel was associated with that iM object in the "MyTrip" namespace.
 
 ***
 
-## Namespace Attributes
+### <a name='exercise2' >Exercise Two: Navigation </a>
 
+1. Create a function, orderSubfoldersByName that, given an iM object, does the following:
+  - _listAssociations_ to get an array of IDs (GUIDS) for the iM object.
+  - Create a new array of IDs representing only those associations that represent grouping items (subfolders). __Question:__ _Which method will you need to use to test if an association represents a subfolder or other grouping item?_
+  - Order this new array alphabetically with respect to an association’s _displayText_.
+  - Return the array.
+2. Invoke the order function with the root-level iM object — call it iM(r) — as an argument.
+3. Create a new iM object, call it iM(1) using the iM(r) association specified by the first element in the returned array.  Display this object. (You decide how).
+4. Put a “Back” button in your interface so that user can go back to a display of the previous iM object, iM(r). __Question:__ _Which method will you need to use in order to go back?_
 ***
 
 ## Adding Additional Functionality
