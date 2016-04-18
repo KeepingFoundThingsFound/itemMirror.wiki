@@ -1,6 +1,14 @@
 In order to begin developing itemMirror you first need to get the code and install the tools to produce it. This page will go through all of the steps necessary on each platform.
 
 # Retrieving the Source Code
+
+## As an NPM Module
+ItemMirror is a [CommonJS module](https://0fps.net/2013/01/22/commonjs-why-and-how/), so you can use gulp, webpack, browserify, etc and use it as a dependency by structuring your application as an NPM package. This means all you need to install ItemMirror in your project is `npm install -S keepingFoundThingsFound/itemMirror`. The latest and most stable version of the library will be pull here from github (eventually we will have an NPM package).
+
+## As an all-in-one Script
+Don't want to deal with dependencies and NodeJS tooling? No problem, just use `dist/item-mirror.(min.)js`. This is a version of ItemMirror that you can just stick in a `<script>` tag and it will work. Keep in mind that it may be less efficient if you are using external libraries (i.e. [lodash](https://lodash.com/)) because the dependencies will get loaded twice instead of once.
+
+## Get Git
 Install git for you're local machine if it's not installed
 - For Windows: Install [Sourcetree](http://sourcetreeapp.com/), a powerful git GUI client
 - For Macs: Git is typically installed by default, check by executing `git` in a terminal. If it isn't then [follow this guide](http://burnedpixel.com/blog/setting-up-git-and-github-on-your-mac/).
@@ -15,15 +23,6 @@ Once the client is installed clone the itemMirror repository for your machine. T
 4. Execute `npm -v` and you should get the version of npm installed on your machine, for instance `1.4.14`
 5. Execute `node -v` and you should get the version of nodejs installed on your machine, for instance `v0.10.29`
 
-# Grunt
-Grunt is used for the [build process](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Build-Process) and works best if installed globally. Go to the command line and from there execute the following:
-
-```
-npm install -g grunt-cli
-```
-
-The `-g` flag installs grunt globally on your machine so that you can call it anywhere. It's not a part of node, but a completely independent program. Make sure that grunt installed correctly by executing `grunt -v` from the command line. It should output the version installed.
-
 # Install Local Utilities
 From the command line, navigate to the git repository that you cloned earlier. On Windows, you can go to the directory in Windows Explorer, click on file, then open up a command prompt in that directory.
 
@@ -35,24 +34,22 @@ When you have navigated to the directory inside of your machine's terminal, you 
 npm install
 ````
 
-This causes npm to go and install everything that needed for the [build process](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/Build-Process) in a new local directory called `node_modules`.
+This causes npm to go and install everything that needed for the build and test process.
 
-Finally from that same directory, execute `grunt`. This should output something like the following
+To run the tests, or any other scripts just execute the scripts
+
+## test
 
 ```
-Running "jshint:files" (jshint) task
->> 4 files lint free.
-
-Running "yuidoc:compile" (yuidoc) task
-Start YUIDoc compile...
-Scanning: ./scripts
-Output: ./documentation
-YUIDoc compile completed in 0.57 seconds
-
-Running "requirejs:compile" (requirejs) task
-
-Running "uglify:my_target" (uglify) task
-File ./build/ItemMirror.min.js created: 193.15 kB → 59.08 kB
-
-Done, without errors.
+npm run test
 ```
+
+This will run all of the mocha tests. These should all pass on the master branch, but no guarantees anywhere else!
+
+## build
+
+```
+npm run build
+```
+
+This builds the library so that it can be imported elsewhere. ItemMirror is written is ES6, and so babel is used to transpile it down into ES5 for compatability in browsers. This also compiles the self-bundled version.
