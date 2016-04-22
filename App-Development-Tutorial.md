@@ -297,7 +297,7 @@ function navigatePrevious() {
 
 ```
 
-<a name='namespaceAttributes'>### Namespace Attributes</a>
+### <a name='namespaceAttributes'>Namespace Attributes</a>
 
 Namespace attributes are ways in which data can persist on the associations and fragment levels within and even __between__ multiple applications. As this information is stored in the XML, this information is specific to the itemMirror object and can be accessed regardless of which application builds the iM.
 
