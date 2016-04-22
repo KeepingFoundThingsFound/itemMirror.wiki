@@ -10,6 +10,14 @@
   - [Displaying Associations on Page](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#displayingAssociations)
   - [Sorting Associations into Grouping and Non-Grouping Items](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#sortingAssociations)
 - **[Exercise One: Your First iM Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise1)**
+- [Lesson Two: Navigation and Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson2)
+  - Navigation
+    - [Traveling Down into an Association](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#travelDown)
+    - [Back Button](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#backButton)
+  - [Namespace Attributes](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#namespaceAttributes)
+- **[Exercise Two: Navigation](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise2)**
+- [Lesson Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson3)
+- **[Exercise Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise3)**
 
 **itemMirror API can be found [HERE](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)**
 
@@ -238,7 +246,7 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 
 ### Navigation
 
-**Traveling Down into an Association**
+<a name='travelDown'>**Traveling Down into an Association**</a>
 
 Undoubtedly in your application there is going to be a point where you need to "travel down the rabbit hole" and display a new itemMirror association. Fortunately, it's quite simple to do this! We will be using the [createItemMirrorForAssociatedGroupingItem method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_createItemMirrorForAssociatedGroupingItem) to create a new itemMirror object to "travel to". 
 
@@ -267,7 +275,7 @@ function navigateMirror(guid) {
 
 As you can see, it really is quite simple to navigate into an associated grouping item!
 
-**Traveling to a Parent itemMirror Object (i.e. "Back Button")**
+<a name='backButton'>**Traveling to a Parent itemMirror Object (i.e. "Back Button")**</a>
 
 Once you've traveled down the folder hierarchy, it's important to also allow the user to travel back up through the itemMirror objects. Fortunately, each itemMirror object that is created stores its creator (except for the root object which stores "null"). This object can be accessed via the [getCreator Method](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getCreator). Note that this isn't it's "parent" per-say, as multiple itemMirrors can possibly link to the same one.
 
@@ -289,7 +297,7 @@ function navigatePrevious() {
 
 ```
 
-### Namespace Attributes
+<a name='namespaceAttributes'>### Namespace Attributes</a>
 
 Namespace attributes are ways in which data can persist on the associations and fragment levels within and even __between__ multiple applications. As this information is stored in the XML, this information is specific to the itemMirror object and can be accessed regardless of which application builds the iM.
 
@@ -344,8 +352,70 @@ In the above example, had the "Hotel" namespace attribute not been removed, any 
 2. Invoke the order function with the root-level iM object — call it iM(r) — as an argument.
 3. Create a new iM object, call it iM(1) using the iM(r) association specified by the first element in the returned array.  Display this object. (You decide how).
 4. Put a “Back” button in your interface so that user can go back to a display of the previous iM object, iM(r). __Question:__ _Which method will you need to use in order to go back?_
+
 ***
 
+## <a name='lesson3'>Lesson Three: Persistence of Metadata</a>
+
+From Lesson One you learned how to create an initial iM object representing the root-level  folder of a store (in Dropbox or Google Drive). From Lesson Two you learned how to create and display additional iM objects so that  your user can travel up and down the hierarchy rooted by the initial iM object. In this Lesson Three  you will learn how to use metadata (as namespace attributes stored both at the fragment level and the level of an association) in order to do many useful things including  preserving state between sessions and “trails” for where the user has been.
+
+Objectives: 
+1. Lean to Add and Set namespace attributes both at the “fragment-level” (for the iM object overall and the folder it represents) and at the level of an association (e.g., representing a subfolder or file).
+2. Know when to use fragment vs. association level attributes.
+3. Combine what you’ve learned so far to support two features that may be useful in your app (see below)
+
+Key Methods:
+- [addFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_addFragmentNamespaceAttribute)
+- [setAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setAssociationNamespaceAttribute)
+- [setFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_setFragmentNamespaceAttribute)
+- [getAssociationNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getAssociationNamespaceAttribute)
+- [getFragmentNamespaceAttribute](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html#method_getFragmentNamespaceAttribute)
+
+### <a name='exercise3' >Exercise Three: Persistence of Metadata </a>
+
+Code for the steps below and then explain or, even better, illustrate in running code, how the work you have done can be used to support the following “Now, where was I?” features:
+
+1. Same Folder Feature: The ability in a new app session, to return immediately to the folder last in view when the app was last used (in a previous session). 
+2. Breadcrumbs Feature: For any folder currently in view (as represented by an iM object), give a different color (e.g., blue rather than black) to the displayText for associations representing subfolders if these associations have been “travelled” previously within your app to view subfolder contents. This is analogous to a web browser’s feature of coloring of links on a web page if you have clicked on these links previously. 
+
+Steps:
+
+1. Construct an itemMirror object for the root folder of a cloud store (either Dropbox or Google Drive).  Assign it to variaable iMr (or call it something else if you want).
+2. Invoke .addFragmentNamespaceAttribute  for this iM object with attributeName = “currentFolder” (or name the attribute something else if you prefer).
+3. Add a method to iMr named “saveCurrentFolder” (or name it something else if you prefer). This method should:
+  - Accept an address for the folder represented by the iM object currently in view. Hint: this would be the groupingItemURI provided as an argument  when constructing this iM object.
+  - Assign this value to the currentFolder (or whatever name you used) namespace attribute that you created for iMr using the method setFragmentNamespaceAttribute.
+
+  - Note: Should your app have to keep track of this groupingItemURI? We don’t think so. By May 1st, we hope to have a session-specific attribute, itemDescribed, for each iM object created. Once  supported, you app can query any of the iM objects you have constructed for the value of itemDescribed which will provide a fully qualified path that can later be supplied to the constructor (as the value of groupingItemURI) to re-construct this object later.  Once supported savceCurrentFolder might change slightly to:
+
+    - accept an iM object as an argument.
+    - get the address for this iM object (to be  used later with the iM object constructor), using its itemDescribed attribute. 
+
+4. Now create a function called “markAssociationAsTraveled” (or whatever) that takes as arguments an iM object and the ID for an association of this object. The function should invoke the following method for the iM object:
+  - setAssociationNamespaceAttribute with the following arguments: 
+    - “associaitonTraveled” for attributeName,
+    - 1 for attributeValue,	
+    - The association ID for GUID, 
+    - Any old strong or your favorite Web address for URI.
+
+Questions:
+Overall describe or, better, illustrate in the running code of your app how you would use the work done in steps above to realize the two features above (1. Same Folder & 2. Breadcrumbs).  Hint: Steps 1 thru 3 relate to the Same Folder feature and sept 4 to the Breadcrumbs feature. As you address this larger question (in words or code), consider these more specific questions:
+
+1. In Steps 1 thru 3, 
+  - How is the namespace attribute currentFolder later used to realize the Same Folder feature? 
+  - When must saveCurrentFolder be invoked (on iMr )  in order to realize the Same Folder feature? Could your app just wait until the end of the session to invoke this method? 
+  - When working with a namespace attribute for “currentFolder” why not work with an association (e.g., a specific association of the iMr object for the root folder) rather than working at the “fragment” level (i.e., for the whole iM object and the folder it represents. 
+  - Why work with an iM object (i.e., iMr) for the root folder? Why not with another object representing another folder?
+  - Would it make sense to use the JavaScript prototype property to add saveCurrentFolder, dynamically, to the itemMirror class (for your application, of course, not for everyone)? Why or why not?
+2. For step 4, 
+  - How would the association namespace attribute associaitonTraveled later be used in support of the Breadcrumbs feature?
+  - What if an association doesn’t have this namespace attribute? Should your app include a test for this (and then use default e.g., black color for the association’s displayText if associaitonTraveled isn’t in the association’s set of namespace attributes?
+  - Instructions said to use “any old” URL as the value of the URI for your app’s namespace. Under what circumstances might it begin to matter?
+  - The function markAssociationAsTraveled issues a setAssociationNamespaceAttribute method on the iM object specified in the argument without first doing invoking the  addAssociationNamespaceAttribute  — counting on the current behavior that an attribute specified by name in a set method is automatically created if it doesn’t already exist. Is this a good thing? Why or why not?
+  - Is there another, better way to realize the effect of markAssociationAsTraveled ? How might you use the JavaScript prototype property?
+
+
+***
 ## Adding Additional Functionality
 
 ***
