@@ -11,7 +11,7 @@
   - [Sorting Associations into Grouping and Non-Grouping Items](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#sortingAssociations)
 - **[Exercise One: Your First iM Object](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise1)**
 - [Lesson Two: Navigation and Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson2)
-  - Navigation
+  - [Navigation](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#navigation)
     - [Traveling Down into an Association](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#travelDown)
     - [Back Button](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#backButton)
   - [Namespace Attributes](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#namespaceAttributes)
@@ -244,7 +244,7 @@ Now instead of one jumble of grouping and non-grouping items, both types of asso
 
 ## <a name='lesson2'>Lesson Two: Navigation and Metadata</a>
 
-### Navigation
+### <a name='navigation'>Navigation</a>
 
 <a name='travelDown'>**Traveling Down into an Association**</a>
 
