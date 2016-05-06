@@ -18,6 +18,8 @@
 - **[Exercise Two: Navigation](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise2)**
 - [Lesson Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson3)
 - **[Exercise Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise3)**
+- [Lesson Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson4)
+- **[Exercise Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise4)**
 
 **itemMirror API can be found [HERE](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)**
 
@@ -416,7 +418,7 @@ Overall describe or, better, illustrate in the running code of your app how you 
 
 ***
 
-## <a name='lesson3'>Lesson Four: Save & Refresh</a>
+## <a name='lesson4'>Lesson Four: Save & Refresh</a>
 
 In lesson three, your app was able to create as well navigate through information. Specifically, your app  added new namespace attributes both at the fragment level (i.e., to describe the iM object overall and the folder it represents) and at the level of individual associations (i.e., to describe the file or subfolder represented by the association).
 
@@ -451,16 +453,18 @@ Even though we are “optimistic”, we have accept that _.save_ can sometimes f
   - Invoke _.save_ more frequently — possibly after each use of a method that changes the iM object. This may make your app slower but probably not by much. Experiment to see.
   - Between invocations of _.save_, be sure to buffer the sequence of methods involving changes to the iM object. That way, should _.save_ fail, your app can invoke a _.refresh_ (to issue a new GUID), re-apply changes, and then try _.save_ again. 99.999% of the time this should work.
 
-### Objectives:
+#### Objectives:
 
 1. Use _.save_ to persist changes in an iM object (back into the corresponding xooml2.xml file). 
 2. Try working with iM objects for the same folder _F_ from two different instances of your app. If one app instance invokes _.save_ or _.refresh_ on one of the iM objects verify that an attempted _.save_ will fail on the other iM object.
 3. Use _.refresh_ on this second iM object, reapply changes and then verify that _.save_ succeeds.
 
-### Key Methods:
+#### Key Methods:
 
 - _save_
 - _refresh_
+
+***
 
 ### <a name='exercise4' >Exercise Four: Save and Refresh </a>
 
