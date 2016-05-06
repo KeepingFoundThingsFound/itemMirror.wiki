@@ -414,6 +414,35 @@ Overall describe or, better, illustrate in the running code of your app how you 
   - The function markAssociationAsTraveled issues a setAssociationNamespaceAttribute method on the iM object specified in the argument without first doing invoking the  addAssociationNamespaceAttribute  — counting on the current behavior that an attribute specified by name in a set method is automatically created if it doesn’t already exist. Is this a good thing? Why or why not?
   - Is there another, better way to realize the effect of markAssociationAsTraveled ? How might you use the JavaScript prototype property?
 
+***
+
+## <a name='lesson3'>Lesson Four: Save & Refresh</a>
+
+In lesson three, your app was able to create as well navigate through information. Specifically, your app  added new namespace attributes both at the fragment level (i.e., to describe the iM object overall and the folder it represents) and at the level of individual associations (i.e., to describe the file or subfolder represented by the association).
+
+Almost half of all the methods that you can invoke for an iM object will result in some change to that iMobject. (See for yourself: Look in the API, [http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html), or look at “itemMirror methods, quick reference” in the share, “Cool web apps, spring 2016, shared” under “resources”.) Methods that change the iM object include all the “set” methods and all methods that “add”, “create”, “rename”, “move” or “delete”. 
+
+The rub here is that though you can use these methods to change the iM object, changes don’t persist until you invoke the _.save_ method on this object. Furthermore, there is some chance that _.save_ will fail. 
+
+What?? Why would save fail? When you save a local file (e.g., a document or a spreadsheet) you don’t expect “save” to fail (other than under unusual circumstances). Why would .save fail?
+
+The short answer is that you are working in an open, web-wide world  where the folder F mirrored by the  iM object, _iM_,  in your app can change  “right out from under you” so to speak through the actions of another app from another computer or device or even from another app on the computer that runs your app. The app might be a desktop app such as a file manager (e.g., Windows Explorer or the Finder) or a word processor. The app might be web-based. The app could, in fact, even be another instance of your app! (e.g., as running in another browser window or tab).
+
+A longer answer takes us through the steps that are followed with a _.save_:
+
+1. Compare the value of the _GUIDGeneratedOnLastWrite_ attribute of the iM object to its counterpart as read from the xooml2.xml file (in the folder F that is being mirrored by the iM object). 
+2. If these values match then .save succeeds and the following happens:
+  - A new GUID is generated and the GUIDGeneratedOnLastWrite attribute in the iM object is set to this value
+  - Information in the iM object is serialized into XML
+  - Using the specified xoomlDriver, this XML replaces, entirely, the content of the xooml2.xml file.
+3. What if values don’t match? Then .save fails. The only thing for your app  to do in this case is to invoke a .refresh which does the following:
+  - Retrieve the contents of the xooml2 representation for F. And use these to create a new version of iM (this is done through the specified xoomlDriver for the iM object).
+  - Retrieve a listing of the current contents for folder F. (This is done through the specified itemDriver for the iM object).
+  - Compare the contents retrieved for folder F with those (esp. associations) in the new iM object. (This is done through the specified syncDriver for the iM object). In cases of conflict, resolve in favor of the reality of contents for folder F. For example, if a file or subfolder is listed for folder F  that is not represented by an association in iM then add a new association (with a new GUID id) to the iM object. If a real association (for file or subfolder) is in iM but not listed as a subfolder or file for folder F, then remove this association from the new iM object.
+  - Assign a new GUID as value to iM’s attribute, GUIDGeneratedOnLastWrite. 
+
+
+
 
 ***
 ## Adding Additional Functionality
