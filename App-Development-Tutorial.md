@@ -440,6 +440,10 @@ A longer answer takes us through the steps that are followed with a _.save_:
   - Retrieve a listing of the current contents for folder F. (This is done through the specified itemDriver for the iM object).
   - Compare the contents retrieved for folder F with those (esp. associations) in the new iM object. (This is done through the specified syncDriver for the iM object). In cases of conflict, resolve in favor of the reality of contents for folder F. For example, if a file or subfolder is listed for folder F  that is not represented by an association in iM then add a new association (with a new GUID id) to the iM object. If a real association (for file or subfolder) is in iM but not listed as a subfolder or file for folder F, then remove this association from the new iM object.
   - Assign a new GUID as value to iM’s attribute, GUIDGeneratedOnLastWrite. 
+  - This new version of _iM_ reflects the latest in contents of the xooml2.xml file and the current reality of folder F. Serialize this object into XML and save this XML back into the xooml2.xml file. (This is done using the xoomlDriver specified for the _iM_ object).
+  - Note that any changes made to _iM_ since the last successful save are lost. However, if the methods through which these changes were made have been buffered, then changes can be re-introduced to the new _iM_.
+  - Now the _.save_ can be attempted again. And this attempt is likely to succeed if attempted immediately after _.refresh_ and the re-application of changes made since the last successful save.
+
 
 
 
