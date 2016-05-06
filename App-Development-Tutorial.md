@@ -435,18 +435,59 @@ A longer answer takes us through the steps that are followed with a _.save_:
   - A new GUID is generated and the GUIDGeneratedOnLastWrite attribute in the iM object is set to this value
   - Information in the iM object is serialized into XML
   - Using the specified xoomlDriver, this XML replaces, entirely, the content of the xooml2.xml file.
-3. What if values don’t match? Then .save fails. The only thing for your app  to do in this case is to invoke a .refresh which does the following:
-  - Retrieve the contents of the xooml2 representation for F. And use these to create a new version of iM (this is done through the specified xoomlDriver for the iM object).
-  - Retrieve a listing of the current contents for folder F. (This is done through the specified itemDriver for the iM object).
-  - Compare the contents retrieved for folder F with those (esp. associations) in the new iM object. (This is done through the specified syncDriver for the iM object). In cases of conflict, resolve in favor of the reality of contents for folder F. For example, if a file or subfolder is listed for folder F  that is not represented by an association in iM then add a new association (with a new GUID id) to the iM object. If a real association (for file or subfolder) is in iM but not listed as a subfolder or file for folder F, then remove this association from the new iM object.
-  - Assign a new GUID as value to iM’s attribute, GUIDGeneratedOnLastWrite. 
+3. What if values don’t match? Then _.save_ fails. The only thing for your app  to do in this case is to invoke a _.refresh_ which does the following:
+  - Retrieve the contents of the xooml2 representation for _F_. And use these to create a new version of _iM_ (this is done through the specified xoomlDriver for the _iM_ object).
+  - Retrieve a listing of the current contents for folder F. (This is done through the specified itemDriver for the _iM_ object).
+  - Compare the contents retrieved for folder _F_ with those (esp. associations) in the new _iM_ object. (This is done through the specified syncDriver for the _iM_ object). In cases of conflict, resolve in favor of the reality of contents for folder _F_. For example, if a file or subfolder is listed for folder _F_ that is not represented by an association in _iM_ then add a new association (with a new GUID id) to the iM object. If a real association (for file or subfolder) is in _iM_ but not listed as a subfolder or file for folder _F_, then remove this association from the new _iM_ object.
+  - Assign a new GUID as value to _iM’s_ attribute, GUIDGeneratedOnLastWrite. 
   - This new version of _iM_ reflects the latest in contents of the xooml2.xml file and the current reality of folder F. Serialize this object into XML and save this XML back into the xooml2.xml file. (This is done using the xoomlDriver specified for the _iM_ object).
   - Note that any changes made to _iM_ since the last successful save are lost. However, if the methods through which these changes were made have been buffered, then changes can be re-introduced to the new _iM_.
   - Now the _.save_ can be attempted again. And this attempt is likely to succeed if attempted immediately after _.refresh_ and the re-application of changes made since the last successful save.
 
+Steps above realize an example of what is called optimistic concurrency control (OCC, [https://en.wikipedia.org/wiki/Optimistic_concurrency_control](https://en.wikipedia.org/wiki/Optimistic_concurrency_control)). “Optimistic” because we assume that the chances that .save fails are small. The number of users working in a shared space (with shared folders) is usually only a handful (e.g., friends, members of a team or members of  a family). And the chances that two users are working on the same folder at the exact same time are small. Contrast this with a world of on-line commerce (e.g., Amazon or Expedia) where thousands or even millions of transactions may take place in a few seconds and there is a need for more central database mechanisms of locking.
 
+Even though we are “optimistic”, we have accept that _.save_ can sometimes fail. What to do? Two things:
 
+  - Invoke _.save_ more frequently — possibly after each use of a method that changes the iM object. This may make your app slower but probably not by much. Experiment to see.
+  - Between invocations of _.save_, be sure to buffer the sequence of methods involving changes to the iM object. That way, should _.save_ fail, your app can invoke a _.refresh_ (to issue a new GUID), re-apply changes, and then try _.save_ again. 99.999% of the time this should work.
 
+### Objectives:
+
+1. Use _.save_ to persist changes in an iM object (back into the corresponding xooml2.xml file). 
+2. Try working with iM objects for the same folder _F_ from two different instances of your app. If one app instance invokes _.save_ or _.refresh_ on one of the iM objects verify that an attempted _.save_ will fail on the other iM object.
+3. Use _.refresh_ on this second iM object, reapply changes and then verify that _.save_ succeeds.
+
+### Key Methods:
+
+- _save_
+- _refresh_
+
+### <a name='exercise4' >Exercise Four: Save and Refresh </a>
+
+####Steps :
+
+1. Construct an itemMirror object for the root folder of a cloud store (either Dropbox or Google Drive). Assign it to the variable _iM1_.
+2. Invoke _.getDisplayName_ for this iM object and note the string returned.
+3. Invoke _.setDisplayName_ to give this object a new display name, "Nice display name that has nothing to do with the folder name that this object formerly had by default".
+4. Invoke _.save_. This should succeed. (But let us know if it doesn't).
+5. Launch another instance of your app and, from this instance, construct a second iM object, assigned to iM2, for the same root folder.
+6. Invoke _.getDisplayName_ for _iM2_ and verify that the  string returned is the string you assigned  when doing a _.setDisplayName_ on _iM1_ (i.e., the value returned should be “Nice display name  that  has nothing to do with the folder name that this object formerly had by default”.)
+7. Now go back to the first instance of your app and invoke _.setDisplayName_ again on _iM1_ to give the displayName a value of "foo bar".
+8. Invoke _.save_. This should fail! (Why?)
+9. Now invoke _.refresh_.
+10. Invoke _.getDisplayName._ What value is returned? (Hint: This should be the value, “Nice display name that  has nothing to do with the folder name that this object formerly had by default”).
+11. Now invoke _.setDisplayName_ again on iM1 to give the displayName a value of “foo bar”.
+12. Then, try _.save_ again. This should succeed now. (Why?).
+13. Go back to the second instance of your app and issue _.getDisplayName._ What value is returned? (Hint: this should be the older value).
+14. Now invoke _.refresh_ on iM2
+15. Then invoke _.getDisplayName_. What value is returned? (Hint: this should be the new value!).
+
+#### Questions:
+
+Reflect upon what you have learned through this exercise.
+
+1. How often will your app use _.save_? To save what changes?
+2. Will your app buffer changes made by the user in case _.save_ fails? How will you do this? Do you have a general plan for completing the _.refresh_, re-apply (changes to the iM object), _.save_ cycle in cases where the initial save fails?
 
 ***
 ## Adding Additional Functionality
