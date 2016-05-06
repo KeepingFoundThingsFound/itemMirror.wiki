@@ -418,7 +418,7 @@ Overall describe or, better, illustrate in the running code of your app how you 
 
 ***
 
-## <a name='lesson4'>Lesson Four: Save & Refresh</a>
+## <a name='lesson4' >Lesson Four: Save & Refresh</a>
 
 In lesson three, your app was able to create as well navigate through information. Specifically, your app  added new namespace attributes both at the fragment level (i.e., to describe the iM object overall and the folder it represents) and at the level of individual associations (i.e., to describe the file or subfolder represented by the association).
 
