@@ -494,6 +494,137 @@ Reflect upon what you have learned through this exercise.
 2. Will your app buffer changes made by the user in case _.save_ fails? How will you do this? Do you have a general plan for completing the _.refresh_, re-apply (changes to the iM object), _.save_ cycle in cases where the initial save fails?
 
 ***
+
+## <a name='lesson5' >Lesson Five: Fun with Associations</a>
+
+In previous lessons, you have learned:
+
+1. How to crate an initial iM object (typically representing the root-level folder of a cloud store as managed by a service such as Dropbox or Google Drive).
+2. For a given iM object, how to crate a new iM object from one of its associations (_.createItemMirrorForAssociatedGroupingItem_) providing this association represents a grouping item such as a subfolder (_.isAssociationAssociatedItemGrouping_).
+3. For a given iM object how to go back (“up”) to a creator (“parent”) iM object (_.creator_ — if  __NULL__ then the iM object represents the root-level folder).
+
+Using 1 thru 3 above, your app can support navigation to anywhere in the folder hierarchy of a cloud store. You have also learned:
+
+- to _add_ and _set_ namespace attributes both at the fragment-level for an iM object overall and the folder it represents) and at the level of an association (e.g., representing a subfolder or file).
+
+and you have learned that :
+
+- An iM object mirrors a folder (or other grouping item) such that every file or subfolder of the folder is represented by an association in the iM object and, conversely, every association represents a “reality” of the folder — i.e., either a file or a subfolder within. 
+
+In this lesson, we will explore further how methods for associations can be used to enhance and extend the contents of a folder and whatever you wish for this folder to represent whether this be a person in your life, a course you are taking, alternatives for apartment rental or leads on an internship for the summer. 
+
+Until now thru these lessons, the associations in an iM object for a folder have  represented either subfolders or files for the folder. In this lesson, you will also learn how to create associations in an iM object that represent neither. These are called _phantomAssociations_.
+
+“Phantom” as in __“Something apparently seen, heard, or sensed, but having no physical reality”__ ([https://en.wiktionary.org/wiki/phantom](https://en.wiktionary.org/wiki/phantom)).
+
+In our world of information, “reality” is defined by the actual files and folders of a store as communicated to itemMirror through _item drivers_ that work with services such as Dropbox or Google Drive. Any iM object _iMc_ representing a folder F can have zero or more phantom associations. A phantom association of _iMc_ does not represent a file or subfolder of F.
+
+Creation of a phantom association is easy. For a given iM object simply invoke the .createAssociation method with case 1 or case 2:
+
+- __Case 1:__ “Simple text association declared phantom.”. The association does not represent a file or subfolder (_.localItem_ is NULL)  and it is not associated with anything else like a web page (associatedItem is NULL). Like other associations, a simple phantom association has namespace metadata and it has its _displayText_ which can be paragraph or longer in length.
+
+- __Case 2:__ “Link to existing non-grouping item, phantom.. This can be a URL”  Case 2 is most commonly used to make an association to a web page (_associatedItem_ is set to the URL of the web page) so that the association functions like a bookmark. 
+
+Though a phantom association (under either Case 1 or Case 2) does not represent a file or subfolder, in all other respects it is like any other association. In particular, your app can create and set namespace attributes for a phantom association just like any other association.
+
+Why create phantom associations? Two reasons below match up (in reverse order) with cases above:
+
+- __Web references.__ A phantom association can represent a web reference (bookmark) to anything on the Web. Use _.setAssociationDisplayText_ to set displayText for this association to be the title of the web page, an excerpt from the web, your own notes on the page as a reminder to you later of why you thought a reference to the page was worth keeping or “pack” the displayText  to include all three — title, excerpt &personal note. (User Markdown syntax to distinguish).
+
+  Further, this reference can be placed within your active file folders where much of your attention is likely to be already e.g., as you work to complete a project represented by the folder. There is no need to take time and trouble to maintain a separate organization of bookmarks, whether in the browser or an online bookmarking service. Web references in active file folders addresses a basic problem with today’s bookmaking tools: That people may create lots of bookmarks and never use them! They may in fact forget completely that they have them!! Finally, because itemMirror works with cloud store service providers, it is able to leverage features of saving, sharing and syncing as supported through these provides.  Sync your web references between devices; share them with friends, family and teammates.
+
+- __Notes.__ Even simple phantom associations (_.createAssociaiton_, case 1) i.e., associations representing neither local files nor subfolders (_.localItem_ = NULL) nor even a web reference (_.associatedItem_ = NULL) can still have many uses. Use _.setAssociationDisplayText_ to set displayText for this association to be the text (including Markdown syntax) for an entire “readme” if you like — and use instead of a separate readme file. Or, for better style, have several simple associations — each representing a paragraph-sized chunk of text with markdown formatting.
+
+Metadata!!! — _displayName_, _displayText_, fragment-level and association-level namespace attributes … it’s all metadata. Metadata can be used by your iM app so that file folders, as represented by iM object(s), can appear in many new, fun and useful ways.
+
+***
+
+#### Objectives
+
+Try...
+
+1. creating a phantom association either as simple (_.createAssociation_, case 1) or pointing to a web page (_.createAssociation, case 2_).
+2. creating an association to represent a subfolder (with the side effect that the subfolder is actually created). This is _.createAssociation_, case 7.
+Note: What about other cases of _.createAssociation_? i.e., cases 3,4,5 & 6? These are not yet supported.
+
+#### Key Methods
+
+- createAssociation, cases 1, 2 & 7
+
+#### Additional Methods that Relate
+
+- _setAssociationDisplayText_ — the complement to getAssociationDisplayText.
+- _getAssociationAssociatedItem_ — especially useful when the associated item is a web page (to get its URL).
+- _deleteAssociation_ — __Warning!__ If the association represents a local file or subfolder then itemMirror (working through the itemDriver) will attempt to delete this local file or subfolder! It is up to your app (in its UI) to confirm as in “Are you sure you want to delete this association and the associated [file | subfolder] <localItem>?” with options for Yes or No (No selected by default).
+- _renameAssocaitionLocalItem_ — similar to deleteAssociation, this method actually changes (renames) the associated file or subfolder.
+- _isAssociationPhantom_ — Boolean. Essentially checks the _localItem_ attribute for the association. If null then return TRUE else FALSE.
+- _upgradeAssociation_ — can only be applied to a simple phantom association. Create a local subfolder using specified localItem argument or, if not provided, then attempt to generate a reasonable name for the new subfolder using _displayText_ attribute for association. _.upgradeAssocation_ is especially useful in outlining and brainstorming apps (e.g., “[MindCloud](https://www.youtube.com/watch?v=K5SBhutdGIQ&feature=youtu.be)”) where the user may start out with a simple note but then later wish to “expand” or to group the note and other notes under a larger groping item (an iM object for the new subfolder).
+
+#### Addiional Methods not yet Supported
+
+We list these for the sake of tutorial completeness. You should be able to complete your web app without these methods but if you have one method or a few methods that you feel would be especially useful in your app, please let us know and we’ll consider their implementation in time for the finals week demonstration
+
+- _copyAssociation_ (not yet supported). This does not “copy” the local item! But the method does copy (to a “clipboard”) all namespace metadata for the association. Note: When _.copyAssociation_ is supported then _.deleteAssociation_ (above) will be extended so that an association’s namespace metadata is also copied to the itemMirror clipboard when it is invoked i.e., .deleteAssociation will work much like a “cut” —  with the next method in this list providing the companion “paste”.
+- _pastePhantomAssociation_ (not yet  supported) — using the data of the clipboard, form a new association with all metadata the same as the association that was “copied” or “cut” (deleted) but generate a new GUID as association ID.
+- _moveAssociation_ (not yet supported). Move an association and, if relevant, its file or subfolder from one itemMirror object (and the folder it represents) to the itemMirror object provided in the argument (and the folder it represents). 
+- _openAssociationAssociatedItem_ (not  yet  supported). With parameters to open in 1. The Web browser 2. A web app provided by the cloud store provider (when localItem is non-null) or (someday when APIs support) in an app (e.g., MS Word, or Windows Explorer) of the computer.
+
+## <a name='exercise5' >Exercise Five: Fun with Associations</a>
+
+For this exercise, work with Dropbox.
+
+_Special note for students in Teams A, B and C of the spring._ As nearly as possible, please do this exercise through the UI of your app i.e., rather than building a special dummy app. Each of your apps should, in one way or another, support the display of phantom associations — though, in a pinch, the “message exchange” described below could be done through the _displayText_ of new subfolders (_.createAssociation_, case 7).  But hopefully, you’ll use phantom associations! In the draft specs I recently placed out on the share in a new “spec” subfolder  under each team folder, this will vary team by team depending on your app:
+
+- __Team A__, Life Canvas: An option for the iM object on display (representing a folder), to display not just associations representing subfolders but all associations of the iM object (i.e. including associations for files and including phantom associations).
+- __Team B__, Timeplates: A right click option for a cell, representing a subfolder (e.g., “lodging for Day 2”), in the primary trip-planning table to see a second table where subfolder contents, as represented by associations in an itemMirror object created to mirror this subfolder, are displayed as rows in the table. This display can include phantom associations as well as associations for files and sub-subfolders. 
+- __Team C__. lOOkmarks: Click the button to the right of a folder listed in the main dialog to see a second dialog in which all contents of the folder, including phantom associations, can be listed.
+
+As a small addition to the apps, you UI could also include the ability to add new associations (_.createAssociation_, case 1, 2 & 7) as follows:
+
+- __Team A__, Life Canvas: Right click in an empty space on the canvas to see a dialog with options to __Add__ a note (simple phantom association with text box for note), a web reference (similar to note but with addition field for URL) or a folder (similar to note with additional field for folder name).
+- __Team B__, Timeplates: Option in second table i.e., in the feature comparison table for contents of sub-subfolder represented by a cell in the primary, planning table (e.g., for “lodging” under “Day 1”) to __Add an Alternative__ with text boxes for display text (“description”?) and web page (but this is optional).
+- __Team C__, lOOkmarks: Already supported by design! … albeit for creation of a phantom association to web page (_.createAssocation_, case 2). With web page in view (in Chrome), click the extension icon, see the dialog with active folders, click on a folder, add a “memo” (to be the _displayText_ for the association that is created, and then __Save__.
+
+With assumptions above in place for your app you’re well on your way to completing your app!
+The steps below are described at an abstract level. These can be done mostly (completely) through the UI  of your app where exact steps will, of course, vary according to the UI of your team’s app (and the functionality it exposes).
+Regardless of team or app, your challenge is to use your app to accomplish a very primitive (and, to be frank not particularly useful) kind of messaging between people. You’ll work in pairs or everyone on your team work on the exercise if you like but with each of you working from a separate computer (or mobile device) and through a separate instance of your team’s app.
+
+Steps:
+
+Steps assume your app can already establish a session with your cloud store of choice (Dropbox or Google Drive) and construct the necessary itemMirror object or objects to get to “where the action is” for your app.
+ 
+1. Ahead of the actual exercise, agree on a “meeting room” i.e., a folder F for which an itemMirror object, _iMc_, can be constructed and its associations displayed to pass messages back and forth (i.e. as _displayText_). The folder should be somewhere under your team’s subfolder under the “sandbox” folder (in the Dropbox share). Construct this folder as needed and do basic setup so that this folder is in view for each person involved in the exercise. This setup will vary with the app:
+  - __Team A.__ One person creates the folder either via Dropbox web UI or via a desktop file manager (if the Dropbox desktop applet for syncing is installed). Each person involved in the exercise should then navigate so that the itemMirror object for this folder is on display. Ideally, do this in one session, exit Life Canvas, and then start a second session of Life Canvas in order to test and verify that the Life Canvas preserves state (last folder in view) from one session to the next. Each person should then also select the option to “Show everything” (not just subfolders).
+  - __Team B.__ One person creates a project folder (i.e., for a trip to be planned such as “summer vacation in Chile”) either via Dropbox web UI or via a desktop file manager (if the Dropbox desktop applet for syncing is installed) or possibly even via Life Canvas! Then navigate (how?) so that this is the target folder in Timeplates. 
+    - Now create a plan for this folder which will then appear as the planning table  (primary UI in Timplates) i.e., through the UI (with its dialog for questions about the vacation — # days, locations, events per day, etc.) construct a table view that represents underlying subfolders for days of the vacation (“Day 1”, “Day 2”, etc.) and sub-subfolders for events per day (“morning activity”, “dinner”, “lodging” 
+    - Each person involved in this exercise (including the person who created the planning table), from their own separate instance of Timeplates, should also navigate so that this planning table is in view in view. 
+    - Each person should then (by prior arrangement) should also right-click on the same cell in this table to see a secondary “feature” table in which the all associations for the itemMirror object, constructed for the sub-subfolder represented by the cell (e.g., “lodging” under “Day 3”), are in view (in the feature table).
+  - __Team C.__ Each person involved in the exercise does what is needed via lOOkmarks to insure that folder F is among the “active” folders listed when the icon for the extension is clicked.”.
+2. Now, with no further communication, each person should just start “messaging” to see what happens! Send something funny! Across teams and apps, your messages are simply the _displayText_ of a newly created association. But note that you’ll “send” your message differently depending upon your team and your team’s app:
+  - __Team A.__ For _iMc_ on display (as a “canvas”) right click in an empty space to “Add” a “Note”. 
+  - __Team B.__  With the feature table in view, select an option to “Add” an alternative. Add your message in the “description” field for this alternative.
+  - __Team C.__ With web page in view (in Chrome), click the extension icon, see the dialog with active folders, click on the folder you all agreed to (for the “meeting”, add a “memo” (to be the _displayText_ for the association that is created), and then __Save__.
+3. What happens? Do you see your “message”? Do you see the message of another person from your team who is participating in the exercise? The answers may again vary depending upon your team’s app:
+  - __Team A.__ You should see your message (i.e., on the canvas as a new note, web reference or even a new subfolder). But you or may not see the message from another person Try adding another message. Do you now see a message from other people involved in the exercise? Why would this be? (Hint: Go back and review Lesson 4).
+  - __Team B.__ Similar to the case of Team A, you should see your message i.e., in an added row of the feature table (e.g., for lodging under Day 3). But you may or may not see the message from another person. Try adding another message. Do you now see a message from other people involved in the exercise? Why would this be? (Hint: Go back and review Lesson 4)
+  - __Team C.__ You won’t see your message nor the messages of anyone else until you do the following:
+    - Click the extension again.
+    - Click the button to the right of the folder F you have agreed upon (as the “meeting” place).
+    - Now you should see your “message” (as _displayText_ in a newly created association where _associatedItem_ has as value the URL for the webpage from which you the Save previously.
+    - You should also see the messages from other people too! Compare with Team A. What’s the difference.  (Hint: again the answer can be found in Lesson 4).
+
+#### Questions:
+
+1. Earlier it was noted that messaging in the manner of this exercise (as this varies team by team) might not be so useful. Why not? 
+2. An obvious answer is that none of your  apps was designed to do messaging. How might you build an iM app that does do messaging? (Hint: _.refresh_ is involved). How might this messaging app be useful? (Hint: exchanges situated by a project folder would be very useful).
+3. Would it make sense to expose a _.refresh_ option in you app? Why or why not?
+4. What if for the people exchanging messages, exchange was not done through different instances of the same app but, instead, through different apps? Suppose, for example, a person from each of your teams tried to exchange messages with a person on another team where each person used their team’s app. How might this work?
+5. How might things work differently with Google Drive vs. Dropbox?
+
+
+***
+
+
 ## Adding Additional Functionality
 
 ***
