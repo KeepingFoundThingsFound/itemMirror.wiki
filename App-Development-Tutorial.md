@@ -20,8 +20,8 @@
 - **[Exercise Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise3)**
 - [Lesson Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson4)
 - **[Exercise Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise4)**
-- [Lesson Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson4)
-- **[Exercise Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise4)**
+- [Lesson Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson5)
+- **[Exercise Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise5)**
 
 **itemMirror API can be found [HERE](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)**
 
