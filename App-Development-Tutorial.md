@@ -20,6 +20,8 @@
 - **[Exercise Three: Persistence of Metadata](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise3)**
 - [Lesson Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson4)
 - **[Exercise Four: Save & Refresh](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise4)**
+- [Lesson Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#lesson4)
+- **[Exercise Five: Fun with Associations](https://github.com/KeepingFoundThingsFound/itemMirror/wiki/App-Development-Tutorial#exercise4)**
 
 **itemMirror API can be found [HERE](http://keepingfoundthingsfound.github.io/itemMirror/classes/ItemMirror.html)**
 
@@ -613,6 +615,8 @@ Steps assume your app can already establish a session with your cloud store of c
     - Now you should see your “message” (as _displayText_ in a newly created association where _associatedItem_ has as value the URL for the webpage from which you the Save previously.
     - You should also see the messages from other people too! Compare with Team A. What’s the difference.  (Hint: again the answer can be found in Lesson 4).
 
+***
+
 #### Questions:
 
 1. Earlier it was noted that messaging in the manner of this exercise (as this varies team by team) might not be so useful. Why not? 
@@ -620,13 +624,3 @@ Steps assume your app can already establish a session with your cloud store of c
 3. Would it make sense to expose a _.refresh_ option in you app? Why or why not?
 4. What if for the people exchanging messages, exchange was not done through different instances of the same app but, instead, through different apps? Suppose, for example, a person from each of your teams tried to exchange messages with a person on another team where each person used their team’s app. How might this work?
 5. How might things work differently with Google Drive vs. Dropbox?
-
-
-***
-
-
-## Adding Additional Functionality
-
-***
-
-## Integration With MVC Frameworks
